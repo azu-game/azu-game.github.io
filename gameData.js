@@ -75,13 +75,13 @@ export const FIXED_ACTIONS = [
         sceneImg: 'assets/images/action_freelance_m.jpg'
     },
     {
-        id: 'exercise', name: '🏃 运动健身', effects: { health: 8, toughness: 5, anxiety: -6, workHabit: -2 },
+        id: 'exercise', name: '🏃 运动健身', effects: { health: 8, toughness: 5, anxiety: -6, workHabit: -2, savings: -300 },
         actionTitle: '🏃 运动健身',
         flavorText: '换上跑鞋出门跑圈，汗水蒸发的不只是卡路里还有焦虑——跑到第三公里时觉得世界都变好了',
         sceneImg: 'assets/images/action_exercise_m.jpg'
     },
     {
-        id: 'study', name: '📚 学习充电', effects: { control: 8, toughness: 3, anxiety: 2, workHabit: 3 },
+        id: 'study', name: '📚 学习充电', effects: { control: 8, toughness: 3, anxiety: 2, workHabit: 3, savings: -600 },
         actionTitle: '📖 学习充电',
         flavorText: '泡一杯咖啡翻开书本，给大脑装弹药——虽然焦虑又多了一点，但掌控感也在悄悄回来',
         sceneImg: 'assets/images/action_study_m.jpg'
@@ -93,14 +93,14 @@ export const FIXED_ACTIONS = [
         sceneImg: 'assets/images/action_chill_m.jpg'
     },
     {
-        id: 'social', name: '🤝 社交联谊', effects: { toughness: 5, control: 4, anxiety: -2, workHabit: -3, savings: -200 },
+        id: 'social', name: '🤝 社交联谊', effects: { toughness: 5, control: 4, anxiety: -2, workHabit: -3, savings: -500 },
         actionTitle: '💕 社交联谊',
         flavorText: '约上三五好友聚餐聊天，钱包瘦了但心里暖了——人脉和情绪价值，都是隐形资产',
         sceneImg: 'assets/images/action_social_m.png'
     }
 ];
 
-// ========== 月度固定支出（v6.0 - 按月制平衡调整，11个月总支出55000） ==========
+// ========== 常规月度生活费，首月减半 ==========
 export const MONTHLY_EXPENSE = 5000;
 
 // ========== 原固定周期事件（已转为随机事件，加入随机事件池） ==========
@@ -479,8 +479,8 @@ export const MONTHLY_REVIEW = [
             { attr: 'anxiety', op: '<=', value: 80, label: '精神内耗 ≤ 80' },
             { attr: 'savings', op: '>=', value: 10000, label: '存款 ≥ ¥10,000' }
         ],
-        reward: { savings: 3000 },
-        rewardText: '🎁 季度生存奖 +¥3,000',
+        reward: { savings: 1500 },
+        rewardText: '🎁 季度生存奖 +¥1,500',
         failText: '三个月的裸辞生活把你压垮了，你不得不灰溜溜地打开招聘App……'
     },
     {
@@ -496,8 +496,8 @@ export const MONTHLY_REVIEW = [
             { attr: 'workHabit', op: '<=', value: 60, label: '班味残留 ≤ 60' },
             { attr: 'savings', op: '>=', value: 2000, label: '存款 ≥ ¥2,000' }
         ],
-        reward: { savings: 5000 },
-        rewardText: '🎁 半年生存认证奖 +¥5,000',
+        reward: { savings: 2500 },
+        rewardText: '🎁 半年生存认证奖 +¥2,500',
         failText: '半年的自由换来了一身疲惫和满分内耗，你开始给猎头回消息了……'
     },
     {

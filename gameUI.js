@@ -353,6 +353,7 @@ export class GameUI {
 
         this.engine.on('actionDone', ({ action }) => {
             this.updateAttrBars();
+            this.renderSurvivalCountdown();
             this.renderActionPanel();
             this.notifier.push('⚡', '行动完成', action.name);
             this.achievements.check(this.engine.getState());
@@ -577,6 +578,15 @@ export class GameUI {
         this.renderSurvivalCountdown(data);
     }
 
+    _renderMonthlyBill(savings) {
+        const expense = this.engine.getCurrentMonthExpense();
+        const shortfall = Math.max(0, expense - savings);
+        return `<div class="monthly-bill${shortfall > 0 ? ' monthly-bill-short' : ''}">
+            <span>本月生活费 <strong>¥${expense.toLocaleString()}</strong></span>
+            ${shortfall > 0 ? `<strong>预计还差 ¥${shortfall.toLocaleString()}</strong>` : ''}
+        </div>`;
+    }
+
     // [v38.0] 生存倒计时 — 卡片式双指标 + 迷你进度条
     renderSurvivalCountdown(data) {
         const container = document.getElementById('survival-countdown');
@@ -613,6 +623,7 @@ export class GameUI {
                         <span class="st-card-text">${runwayLabel} ¥${savings.toLocaleString()}</span>
                     </div>
                 </div>
+                ${this._renderMonthlyBill(savings)}
                 <div class="st-progress-wrap">
                     <div class="st-progress-track">
                         <div class="st-progress-fill ${barClass}" style="width:${progressPct}%"></div>
@@ -1288,7 +1299,7 @@ export class GameUI {
                     if (!config) return '';
                     const isGood = config.isNegative ? delta < 0 : delta > 0;
                     const sign = delta > 0 ? '+' : '';
-                    const val = config.isMoney ? `${sign}${delta.toLocaleString()}` : `${sign}${delta}`;
+                    const val = config.isMoney ? `${delta < 0 ? '−' : '+'}¥${Math.abs(delta).toLocaleString()}` : `${sign}${delta}`;
                     return `<span class="action-fx ${isGood ? 'good' : 'bad'}">${config.icon}${val}</span>`;
                 }).join('');
             return `<button class="action-card-v2 touch-btn" data-action="${action.id}">
@@ -1399,7 +1410,7 @@ export class GameUI {
             if (!config) return '';
             const isGood = config.isNegative ? delta < 0 : delta > 0;
             const sign = delta > 0 ? '+' : '';
-            const val = config.isMoney ? `${sign}${delta.toLocaleString()}` : `${sign}${delta}`;
+            const val = config.isMoney ? `${delta < 0 ? '−' : '+'}¥${Math.abs(delta).toLocaleString()}` : `${sign}${delta}`;
             return `<div class="act-modal-fx-item ${isGood ? 'good' : 'bad'}">
                 <span class="act-modal-fx-icon">${config.icon}</span>
                 <span class="act-modal-fx-name">${config.name}</span>
@@ -1417,12 +1428,13 @@ export class GameUI {
                 </div>
                 <div class="act-modal-badge">
                     <span class="act-modal-badge-dot"></span>
-                    <span>本周行动 · 消耗1次行动力</span>
+                    <span>本月行动 · 消耗1次行动力</span>
                 </div>
                 ${flavor ? `<p class="act-modal-flavor">${flavor}</p>` : ''}
                 <div class="act-modal-fx-section">
                     <p class="act-modal-fx-label">📊 预计效果</p>
                     <div class="act-modal-fx-grid">${fxHtml}</div>
+                    ${this._renderMonthlyBill(Math.max(0, state.attrs.savings + (action.effects?.savings ?? 0)))}
                 </div>
                 <div class="act-modal-btns">
                     <button class="act-modal-btn-confirm touch-btn" id="act-confirm-btn">✅ 确认执行</button>
@@ -1814,7 +1826,7 @@ export class GameUI {
         const state = this.engine.getState();
         
         // [BUG FIX] 计算并展示月度固定支出
-        const actualExpense = state.month === 1 ? 0 : this.engine.getMonthlyExpense();
+        const actualExpense = this.engine.getCurrentMonthExpense();
         
         // 计算每个属性的月度总变化（含生活支出+联动变化）
         const totalChanges = {};

@@ -999,15 +999,14 @@ export class GameEngine {
         return Math.floor(MONTHLY_EXPENSE * (1 - modifier / 100));
     }
 
-    // [BUG FIX] 新增：月度固定支出扣除
+    getCurrentMonthExpense() {
+        return this.state.month === 1 ? Math.floor(MONTHLY_EXPENSE / 2) : this.getMonthlyExpense();
+    }
+
     doMonthlyExpenseDeduction() {
-        // 第1个月（刚辞职）不扣除月度固定支出，因为之前的工资还能覆盖
-        if (this.state.month === 1) {
-            this.addLog('💰 本月是裸辞第一个月，上个月工资还能覆盖生活开销，暂不扣除固定支出');
-            return;
-        }
+        const actualExpense = this.getCurrentMonthExpense();
         const modifier = Math.min(this.state.monthlyExpenseModifier || 0, 60);
-        const actualExpense = this.getMonthlyExpense();
+        const discountLabel = this.state.month === 1 ? '（首月半价）' : modifier > 0 ? `（已节省${modifier}%）` : '';
         
         // [v16.0] 存款不足以支付月度支出时，且未用过花呗，触发花呗借钱事件
         if (this.state.attrs.savings < actualExpense && !this.state.huabeiUsed) {
@@ -1019,7 +1018,7 @@ export class GameEngine {
         // 直接扣除存款（不通过applyAttrChange，因为这是固定支出）
         this.state.attrs.savings = Math.max(0, this.state.attrs.savings - actualExpense);
         
-        this.addLog(`💸 月度生活支出：-¥${actualExpense.toLocaleString()}${modifier > 0 ? `（已节省${modifier}%）` : ''}`);
+        this.addLog(`💸 月度生活支出：-¥${actualExpense.toLocaleString()}${discountLabel}`);
         
         this.emit('attrChange', { savings: -actualExpense });
         

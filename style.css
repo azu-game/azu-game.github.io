@@ -2219,6 +2219,24 @@ button, .no-select { user-select: none; }
     color: #DC2626;
 }
 
+.monthly-bill {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    row-gap: 2px;
+    justify-content: space-between;
+    margin: 0 2px 6px;
+    color: #65566f;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+.monthly-bill-short {
+    color: #b91c1c;
+}
+.act-modal-fx-section .monthly-bill {
+    margin: 8px 0 0;
+}
+
 /* 迷你进度条 */
 .st-progress-wrap {
     padding: 0 2px;
