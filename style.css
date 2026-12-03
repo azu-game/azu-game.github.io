@@ -3032,17 +3032,36 @@ button, .no-select { user-select: none; }
     text-shadow: none;
 }
 .cover-author-credit {
-    display: inline-block;
-    margin: 0 0 7px;
-    padding: 3px 9px;
-    border: 1px solid rgba(124, 58, 237, 0.2);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.75);
-    color: #634396;
-    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 9px 0 0;
+}
+.cover-author-credit::before,
+.cover-author-credit::after {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: #cdb4e6;
+}
+.cover-author-name {
+    color: #512d7a;
+    font-size: clamp(0.94rem, 4vw, 1.065rem);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 0.045em;
+}
+.cover-author-mark {
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: #713aa8;
+    box-shadow: 1px 1px 0 #d8c0ed;
+    color: #fff;
+    font-size: 0.625rem;
     font-weight: 800;
     line-height: 1.3;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
 }
 .cover-subtitle-wrap {
     display: flex;
@@ -5763,22 +5782,34 @@ button, .no-select { user-select: none; }
 .creator-easter-egg .about-game-title {
     margin: 0;
 }
-.creator-easter-egg-author {
-    margin: 4px 0 16px;
-    color: #e8dcff;
-    font-size: 0.875rem;
+.creator-easter-egg-copy {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0 14px;
+    color: #e2d9ef;
+    text-align: left;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+}
+.creator-easter-egg-copy p {
+    margin: 0;
+}
+.creator-easter-egg-copy p:first-child {
+    color: #fff;
     font-weight: 700;
 }
 .creator-profiles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+    max-width: 232px;
+    margin-inline: auto;
 }
 .creator-profile {
     display: grid;
-    gap: 7px;
+    gap: 5px;
     align-content: start;
-    padding: 9px;
+    padding: 7px;
     border: 1px solid rgba(221, 214, 254, 0.25);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.09);
@@ -5795,7 +5826,7 @@ button, .no-select { user-select: none; }
     outline-offset: 3px;
 }
 .creator-profile-name {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 800;
 }
 .creator-profile-code {
