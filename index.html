@@ -17,7 +17,6 @@
     <meta property="og:image:width" content="500">
     <meta property="og:image:height" content="500">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -40,7 +39,7 @@
                 <div class="cover-hero-section mb-3">
                     <div class="cover-card" style="animation: coverFloat 4s ease-in-out infinite">
                         <div class="cover-img-wrapper">
-                            <img src="assets/images/cover.jpg" alt="裸辞模拟器" class="cover-img">
+                            <img src="assets/images/cover.jpg" alt="裸辞模拟器" class="cover-img" fetchpriority="high">
                             <div class="cover-img-shine"></div>
                         </div>
                         <div class="cover-badge" style="animation: badgeBounce 2s ease-in-out infinite">
@@ -105,13 +104,13 @@
                     <a class="creator-profile" href="assets/online/azu-xiaohongshu.jpg" target="_blank" rel="noopener" aria-label="查看小红书主页二维码原图">
                         <span class="creator-profile-name">小红书</span>
                         <span class="creator-profile-code creator-profile-code-xiaohongshu">
-                            <img src="assets/online/azu-xiaohongshu.jpg" alt="阿祖玩AI的小红书主页二维码" loading="lazy" decoding="async">
+                            <img src="assets/online/azu-xiaohongshu.jpg" alt="阿祖玩AI的小红书主页二维码" fetchpriority="low" decoding="async">
                         </span>
                     </a>
                     <a class="creator-profile" href="assets/online/azu-douyin.jpg" target="_blank" rel="noopener" aria-label="查看抖音主页二维码原图">
                         <span class="creator-profile-name">抖音</span>
                         <span class="creator-profile-code creator-profile-code-douyin">
-                            <img src="assets/online/azu-douyin.jpg" alt="阿祖玩AI的抖音主页二维码" loading="lazy" decoding="async">
+                            <img src="assets/online/azu-douyin.jpg" alt="阿祖玩AI的抖音主页二维码" fetchpriority="low" decoding="async">
                         </span>
                     </a>
                 </div>
@@ -301,11 +300,11 @@
     </div>
 
     <!-- BGM 背景音乐 -->
-    <audio id="bgm-audio" loop preload="auto"
+    <audio id="bgm-audio" loop preload="none"
         src="assets/online/bgm.mp3">
     </audio>
     <!-- 结局音乐 -->
-    <audio id="ending-audio" loop preload="auto"
+    <audio id="ending-audio" loop preload="none"
         src="assets/online/ending.mp3">
     </audio>
     <!-- BGM 开关按钮 -->

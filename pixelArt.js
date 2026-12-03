@@ -9,71 +9,56 @@ const H = 160; // canvas高度
 // 支持 day/night 两种变体，匹配时根据 isNight 选择
 const SCENE_IMAGES = {
     bedroom: {
-        day: 'assets/scenes/bedroom_day.png',
-        night: 'assets/scenes/bedroom_night.png',
+        day: 'assets/optimized/bedroom_day.webp',
+        night: 'assets/optimized/bedroom_night.webp',
     },
     livingRoom: {
-        day: 'assets/scenes/livingroom_day.png',
+        day: 'assets/optimized/livingroom_day.webp',
     },
     office: {
-        day: 'assets/scenes/office_day.png',
+        day: 'assets/optimized/office_day.webp',
     },
     street: {
-        day: 'assets/scenes/street_day.png',
-        night: 'assets/scenes/street_night.png',
+        day: 'assets/optimized/street_day.webp',
+        night: 'assets/optimized/street_night.webp',
     },
     cafe: {
-        day: 'assets/scenes/cafe_day.png',
+        day: 'assets/optimized/cafe_day.webp',
     },
     park: {
-        day: 'assets/scenes/park_day.png',
+        day: 'assets/optimized/park_day.webp',
     },
     supermarket: {
-        day: 'assets/scenes/supermarket_day.png',
+        day: 'assets/optimized/supermarket_day.webp',
     },
     gym: {
-        day: 'assets/scenes/gym_day.png',
+        day: 'assets/optimized/gym_day.webp',
     },
     restaurant: {
-        day: 'assets/scenes/restaurant_day.png',
+        day: 'assets/optimized/restaurant_day.webp',
     },
     beach: {
-        day: 'assets/scenes/beach_day.png',
+        day: 'assets/optimized/beach_day.webp',
     },
     library: {
-        day: 'assets/scenes/library_day.png',
+        day: 'assets/optimized/library_day.webp',
     },
     kitchen: {
-        day: 'assets/scenes/kitchen_day.png',
+        day: 'assets/optimized/kitchen_day.webp',
     },
     tennis: {
-        day: 'assets/scenes/tennis_day.png',
+        day: 'assets/optimized/tennis_day.webp',
     },
     hospital: {
-        day: 'assets/scenes/hospital_day.png',
+        day: 'assets/optimized/hospital_day.webp',
     },
     finance: {
-        day: 'assets/scenes/finance_day.png',
+        day: 'assets/optimized/finance_day.webp',
     },
     phone: {
-        day: 'assets/scenes/phone_day.png',
+        day: 'assets/optimized/phone_day.webp',
     },
 };
-
-// 图片预加载缓存
-const IMAGE_CACHE = {};
-function preloadImage(url) {
-    if (IMAGE_CACHE[url]) return IMAGE_CACHE[url];
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = url;
-    IMAGE_CACHE[url] = img;
-    return img;
-}
-// 启动时预加载所有场景图片
-Object.values(SCENE_IMAGES).forEach(variants => {
-    Object.values(variants).forEach(url => preloadImage(url));
-});
 
 // ========== 调色板 ==========
 const PALETTE = {
@@ -883,6 +868,7 @@ export function generatePixelArt(event) {
 
             const img = document.createElement('img');
             img.alt = scene;
+            img.decoding = 'async';
             img.style.width = '100%';
             img.style.height = 'auto';
             img.style.borderRadius = '8px';
@@ -896,6 +882,7 @@ export function generatePixelArt(event) {
                 requestAnimationFrame(() => {
                     const slot = img.closest('.pixel-art-container');
                     if (slot) {
+                        slot.style.display = '';
                         slot.style.background = 'transparent';
                         slot.style.boxShadow = '0 2px 8px rgba(124,58,237,0.10)';
                     }

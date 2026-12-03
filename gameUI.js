@@ -4,6 +4,24 @@ import { escapeHtml } from './text.js';
 import { generatePixelArt } from './pixelArt.js';
 import { PixelCharacter, createPixelCharacter } from './pixelCharacter.js';
 
+function loadScreenshotRenderer() {
+    if (typeof globalThis.html2canvas === 'function') return Promise.resolve(globalThis.html2canvas);
+
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        script.onload = () => {
+            if (typeof globalThis.html2canvas === 'function') resolve(globalThis.html2canvas);
+            else reject(new Error('截图组件未加载'));
+        };
+        script.onerror = () => {
+            script.remove();
+            reject(new Error('截图组件下载失败'));
+        };
+        document.head.appendChild(script);
+    });
+}
+
 // ========== 音效系统 ==========
 class SoundFX {
     constructor() {
@@ -1365,7 +1383,7 @@ export class GameUI {
 
     _getCharacterImage() {
         const actionImage = this.currentActionId && this._getActionCharImages()[this.currentActionId];
-        return actionImage || `assets/images/char_${this.playerGender}.png`;
+        return actionImage || `assets/optimized/char_${this.playerGender}.webp`;
     }
 
     // ========== 获取当前性别对应的行动角色图片映射 ==========
@@ -1373,7 +1391,7 @@ export class GameUI {
         const isFemale = this.playerGender === 'female';
         return {
             freelance: isFemale
-                ? 'assets/images/action_freelance_f.png'
+                ? 'assets/optimized/action_freelance_f.webp'
                 : 'assets/images/action_freelance_m.jpg',
             study: isFemale
                 ? 'assets/images/action_study_f.jpg'
@@ -1383,13 +1401,13 @@ export class GameUI {
                 : 'assets/images/action_chill_m.jpg',
             social: isFemale
                 ? 'assets/images/action_social_f.jpg'
-                : 'assets/images/action_social_m.png',
+                : 'assets/optimized/action_social_m.webp',
             exercise: isFemale
                 ? 'assets/images/action_exercise_f.jpg'
                 : 'assets/images/action_exercise_m.jpg',
             rest: isFemale
-                ? 'assets/images/action_rest_f.png'
-                : 'assets/images/action_rest_m.png'
+                ? 'assets/optimized/action_rest_f.webp'
+                : 'assets/optimized/action_rest_m.webp'
         };
     }
 
@@ -2282,6 +2300,7 @@ export class GameUI {
     shareEnding(data) {
         const btn = document.getElementById('btn-share');
         const originalText = btn.innerHTML;
+        btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>截图生成中...';
         btn.style.pointerEvents = 'none';
         btn.style.opacity = '0.6';
@@ -2289,19 +2308,20 @@ export class GameUI {
         const screenshotArea = document.getElementById('ending-screenshot-area');
         if (!screenshotArea) {
             this.notifier.push('❌', '截图失败', '未找到结局卡片', 'rgba(239,68,68,0.12)');
+            btn.disabled = false;
             btn.innerHTML = originalText;
             btn.style.pointerEvents = '';
             btn.style.opacity = '';
             return;
         }
 
-        html2canvas(screenshotArea, {
+        loadScreenshotRenderer().then(render => render(screenshotArea, {
             scale: 2,
             useCORS: true,
             allowTaint: true,
             backgroundColor: '#F8F6FF',
             logging: false
-        }).then(canvas => {
+        })).then(canvas => {
             // 尝试用 Web Share API（移动端优先）
             canvas.toBlob(blob => {
                 if (navigator.share && blob) {
@@ -2325,6 +2345,7 @@ export class GameUI {
             console.error('截图失败:', err);
             this.notifier.push('❌', '截图失败', '请尝试手动截屏', 'rgba(239,68,68,0.12)');
         }).finally(() => {
+            btn.disabled = false;
             btn.innerHTML = originalText;
             btn.style.pointerEvents = '';
             btn.style.opacity = '';

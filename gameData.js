@@ -66,7 +66,7 @@ export const FIXED_ACTIONS = [
         id: 'rest', name: '😴 休息养生', effects: { health: 10, anxiety: -8, control: -2 },
         actionTitle: '💤 休息养生',
         flavorText: '关掉闹钟，拉上窗帘，今天的KPI就是躺平充电——身体是革命的本钱，先把血条回满再说',
-        sceneImg: 'assets/images/action_rest_m.png'
+        sceneImg: 'assets/optimized/action_rest_m.webp'
     },
     {
         id: 'freelance', name: '💻 搞钱副业', effects: { savings: 1500, control: 5, anxiety: 3, health: -3 },
@@ -96,7 +96,7 @@ export const FIXED_ACTIONS = [
         id: 'social', name: '🤝 社交联谊', effects: { toughness: 5, control: 4, anxiety: -2, workHabit: -3, savings: -500 },
         actionTitle: '💕 社交联谊',
         flavorText: '约上三五好友聚餐聊天，钱包瘦了但心里暖了——人脉和情绪价值，都是隐形资产',
-        sceneImg: 'assets/images/action_social_m.png'
+        sceneImg: 'assets/optimized/action_social_m.webp'
     }
 ];
 
@@ -121,7 +121,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f013', stage: 1, maxMonth: 1,
         eventTitle: '📞 妈妈的视频来电',
         flavorText: '手机屏幕亮起"妈妈"两个字，心跳加速比面试还紧张——裸辞这件事，瞒得了同事瞒不了亲妈',
-        sceneImg: 'assets/online/phone-event.png',
+        sceneImg: 'assets/optimized/phone-event.webp',
         background: '裸辞一周，妈妈例行视频来电，你还没跟家里坦白',
         dialog: { speaker: '妈妈', content: '{playerName}，最近忙不忙？别老加班，身体要紧' },
         choices: [
@@ -133,7 +133,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f014', stage: 1, maxMonth: 1,
         eventTitle: '🛋️ 第一个"无差别周末"',
         flavorText: '周六还是周二？不知道也不重要——日历上的格子从此失去了意义',
-        sceneImg: 'assets/scenes/livingroom_day.png',
+        sceneImg: 'assets/optimized/livingroom_day.webp',
         background: '裸辞后第一个周末，发现和工作日毫无区别',
         dialog: { speaker: '内心OS', content: '以前盼周末盼疯了，现在天天周末反而不知道干嘛' },
         choices: [
@@ -145,7 +145,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f003', stage: 2, minMonth: 2,
         eventTitle: '💸 银行App弹了条余额变动',
         flavorText: '打开银行App的瞬间心凉半截——数字每天都在变小，像沙漏里的沙子拦不住',
-        sceneImg: 'assets/scenes/finance_day.png',
+        sceneImg: 'assets/optimized/finance_day.webp',
         background: '月度复盘，花的比赚的多，存款肉眼可见在蒸发',
         dialog: { speaker: '内心OS', content: '再这么花下去，钱要见底了' },
         choices: [
@@ -168,7 +168,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f009', stage: 2,
         eventTitle: '📊 刷到一条熟悉的名字',
         flavorText: '朋友圈就像一面镜子，照出别人的精彩和自己的迷茫——但镜子只能照到表面',
-        sceneImg: 'assets/online/phone-event.png',
+        sceneImg: 'assets/optimized/phone-event.webp',
         background: '朋友圈全是同龄人升职买房结婚，自己无业游民',
         dialog: { speaker: '内心OS', content: '大家都在往前走，就我停在原地' },
         choices: [
@@ -180,7 +180,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f002', stage: 2, minMonth: 3,
         eventTitle: '📞 妈妈又来电话了',
         flavorText: '来电显示"妈妈"三个字的杀伤力，比任何KPI都大——接还是不接，这是个问题',
-        sceneImg: 'assets/online/phone-event.png',
+        sceneImg: 'assets/optimized/phone-event.webp',
         background: '妈妈又来电话催了，问工作找得怎么样',
         dialog: { speaker: '妈妈', content: '{playerName}，裸辞这么久了，啥时候找工作？能不能稳重点？' },
         choices: [
@@ -192,7 +192,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f007', stage: 2, minMonth: 2,
         eventTitle: '🍽️ 亲戚饭桌聊天局',
         flavorText: '饭桌上的硝烟比职场还浓——每一双筷子都指向你，每一个问题都是暴击',
-        sceneImg: 'assets/scenes/restaurant_day.png',
+        sceneImg: 'assets/optimized/restaurant_day.webp',
         background: '亲戚聚会，全员围攻式灵魂拷问',
         dialog: { speaker: '亲戚', content: '怎么在家不上班？是不是找不到工作？你看人家孩子大厂好几万' },
         choices: [
@@ -215,7 +215,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f006', stage: 2, minMonth: 3,
         eventTitle: '🏥 手机收到一条医院短信',
         flavorText: '体检单上的小箭头↑↓比年终评级还刺眼——原来身体一直在默默记账',
-        sceneImg: 'assets/scenes/hospital_day.png',
+        sceneImg: 'assets/optimized/hospital_day.webp',
         background: '体检报告出来，好几项异常，医生说是熬夜+焦虑的锅',
         dialog: { speaker: '医生', content: '必须调整作息规律饮食，不然要出大问题' },
         choices: [
@@ -227,7 +227,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f005', stage: 3, minMonth: 4,
         eventTitle: '🔴 一条你可能忽略的通知',
         flavorText: '一条冰冷的系统消息，把"自由"两个字打了一个大大的问号',
-        sceneImg: 'assets/scenes/finance_day.png',
+        sceneImg: 'assets/optimized/finance_day.webp',
         background: '社保断缴提醒来了，医保买房养老全受影响',
         dialog: { speaker: '社保提醒', content: '已连续断缴3个月，医保待遇暂停' },
         choices: [
@@ -261,7 +261,7 @@ export const CONVERTED_FIXED_EVENTS = [
         id: 'f012', stage: 4, minMonth: 8,
         eventTitle: '📝 翻到半年前写的一段话',
         flavorText: '翻开裸辞第一天写的笔记，字迹有些模糊——当初的勇气和迷茫，现在看来都是故事的一部分',
-        sceneImg: 'assets/scenes/cafe_day.png',
+        sceneImg: 'assets/optimized/cafe_day.webp',
         background: '裸辞半年+，给自己做了个阶段复盘',
         dialog: { speaker: '内心OS', content: '裸辞这么久，到底得到了什么失去了什么？' },
         choices: [
