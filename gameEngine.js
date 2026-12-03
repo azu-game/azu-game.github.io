@@ -52,6 +52,7 @@ export class GameEngine {
         this.state = {
             resignStyle: style,
             playerName: playerName || '打工人',
+            playerGender: 'female',
             attrs: { ...style.attrs },
             month: 1,
             currentStage: 1,
@@ -1681,6 +1682,9 @@ export class GameEngine {
         const data = localStorage.getItem('naoci_save');
         if (!data) return false;
         this.state = JSON.parse(data);
+        // 旧存档的形象保存在浏览器偏好里，新存档使用本局的选择。
+        const savedGender = this.state.playerGender ?? localStorage.getItem('naoci_gender');
+        this.state.playerGender = savedGender === 'male' ? 'male' : 'female';
         this.state.usedEventIds = new Set(this.state.usedEventIds);
         this.state.unlockedPreConditions = Array.isArray(this.state.unlockedPreConditions) ? this.state.unlockedPreConditions : [];
         this.state.unlockedEndings = this.loadUnlockedEndings();

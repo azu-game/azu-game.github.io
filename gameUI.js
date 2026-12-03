@@ -219,12 +219,15 @@ export class GameUI {
         this.pendingWeekDone = false;
         this.actionPanelCollapsed = false;
         this.pixelChar = null; // 像素小人实例
-        this.playerGender = localStorage.getItem('naoci_gender') || 'female'; // 性别记忆
         this.currentActionId = null; // 当前周执行的固定行动ID（用于角色页面配图切换）
         this.bindEngineEvents();
         this.initMobileFeatures();
         // 初始化音效（需要用户交互后）
         document.addEventListener('click', () => this.sfx.ensure(), { once: true });
+    }
+
+    get playerGender() {
+        return this.engine.state?.playerGender ?? 'female';
     }
 
     // ========== 移动端特性初始化 ==========
@@ -253,6 +256,7 @@ export class GameUI {
 
     bindEngineEvents() {
         this.engine.on('gameStart', () => {
+            this.currentActionId = null;
             this.showScreen('game');
             this.renderAttrBars();
             this.renderActionPanel();
@@ -756,16 +760,7 @@ export class GameUI {
 
         // 角色面板共享变量（Phase 1 和 Phase 3 都需要用到）
         const genderM = this.playerGender === 'male';
-        const charImgMale = 'assets/images/char_male.png';
-        const charImgFemale = 'assets/images/char_female.png';
-        // 如果本周已执行过固定行动，角色图切换为对应行动配图（区分性别）
-        let charImg;
-        if (this.currentActionId) {
-            const actionImages = this._getActionCharImages();
-            charImg = actionImages[this.currentActionId] || (genderM ? charImgMale : charImgFemale);
-        } else {
-            charImg = genderM ? charImgMale : charImgFemale;
-        }
+        const charImg = this._getCharacterImage();
 
         // 计算存款余粮
         const actualExpense = this.engine.getMonthlyExpense();
@@ -1090,28 +1085,17 @@ export class GameUI {
 
         // 初始化角色图片（Phase 2和Phase 4时都需要绑定性别切换）
         if (monthPhase === 2 || monthPhase >= 4) {
-            const charImgMaleUrl = 'assets/images/char_male.png';
-            const charImgFemaleUrl = 'assets/images/char_female.png';
             // 绑定性别切换
             panel.querySelectorAll('.gender-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     this.sfx.play('click');
-                    const gender = btn.dataset.gender;
-                    this.playerGender = gender;
-                    localStorage.setItem('naoci_gender', gender);
+                    this.engine.state.playerGender = btn.dataset.gender;
                     // 更新按钮状态
                     panel.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     // 更新角色图片（如果有当前行动，切换到该行动对应性别的配图）
                     const avatarImg = document.getElementById('char-avatar-img');
-                    if (avatarImg) {
-                        if (this.currentActionId) {
-                            const actionImages = this._getActionCharImages();
-                            avatarImg.src = actionImages[this.currentActionId] || (gender === 'male' ? charImgMaleUrl : charImgFemaleUrl);
-                        } else {
-                            avatarImg.src = gender === 'male' ? charImgMaleUrl : charImgFemaleUrl;
-                        }
-                    }
+                    if (avatarImg) avatarImg.src = this._getCharacterImage();
                 });
             });
         }
@@ -1363,9 +1347,14 @@ export class GameUI {
                 overlay.classList.remove('show');
                 setTimeout(() => overlay.remove(), 300);
                 // 弹出行动确认弹窗
-                this.showActionModal(action, this._getActionCharImages());
+                this.showActionModal(action);
             });
         });
+    }
+
+    _getCharacterImage() {
+        const actionImage = this.currentActionId && this._getActionCharImages()[this.currentActionId];
+        return actionImage || `assets/images/char_${this.playerGender}.png`;
     }
 
     // ========== 获取当前性别对应的行动角色图片映射 ==========
@@ -1394,7 +1383,7 @@ export class GameUI {
     }
 
     // ========== 固定行动弹窗（确认执行 + 效果预览） ==========
-    showActionModal(action, actionCharImages) {
+    showActionModal(action) {
         const modal = document.getElementById('modal-action');
         const content = document.getElementById('action-modal-content');
         if (!modal || !content) return;
@@ -1402,7 +1391,7 @@ export class GameUI {
         const state = this.engine.getState();
         const title = action.actionTitle || action.name;
         const flavor = action.flavorText || '';
-        const img = actionCharImages[action.id] || action.sceneImg || '';
+        const img = this._getActionCharImages()[action.id] || action.sceneImg || '';
 
         // 生成效果预览
         const fxHtml = Object.entries(action.effects || {}).map(([attr, delta]) => {
@@ -1450,11 +1439,11 @@ export class GameUI {
             this.currentActionId = action.id;
             // 切换角色图片
             const avatarImg = document.getElementById('char-avatar-img');
-            if (avatarImg && actionCharImages[action.id]) {
+            if (avatarImg) {
                 avatarImg.style.transition = 'opacity 0.3s ease';
                 avatarImg.style.opacity = '0';
                 setTimeout(() => {
-                    avatarImg.src = actionCharImages[action.id];
+                    avatarImg.src = this._getCharacterImage();
                     avatarImg.style.opacity = '1';
                 }, 300);
             }
@@ -2201,15 +2190,7 @@ export class GameUI {
         if (data.ending.type === 'victory' || data.ending.type === 'hidden') this.sfx.play('victory');
         else this.sfx.play('failure');
 
-        // 计算统计数据 & 获取玩家小人图片
-        const actionImages = this._getActionCharImages();
-        const genderM = this.playerGender === 'male';
-        const defaultCharImg = genderM
-            ? 'assets/images/char_male.png'
-            : 'assets/images/char_female.png';
-        const endingCharImg = (this.currentActionId && actionImages[this.currentActionId])
-            ? actionImages[this.currentActionId]
-            : defaultCharImg;
+        const endingCharImg = this._getCharacterImage();
 
         card.innerHTML = `
             <article id="ending-screenshot-area" class="ending-card-bg ${typeClass}" aria-labelledby="ending-title">
