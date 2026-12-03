@@ -51,6 +51,7 @@
                 <!-- 标题区 -->
                 <div class="cover-title-section mb-3">
                     <h1 class="cover-main-title">裸辞模拟器</h1>
+                    <p class="cover-author-credit">阿祖玩AI原创</p>
                     <div class="cover-subtitle-wrap">
                         <p class="cover-subtitle">"辞掉的是工作，找回的是自己"</p>
                     </div>
@@ -82,32 +83,36 @@
                 </div>
             </div>
         </div>
-        <!-- 关于游戏 - 右上角 -->
-        <div class="cover-about-link" id="btn-about-game">
-            <span class="cover-about-icon">ℹ️</span>
-            <span>关于游戏</span>
-        </div>
+        <button type="button" class="cover-about-link" id="btn-about-game" aria-haspopup="dialog"
+            aria-controls="modal-about-game" aria-expanded="false">
+            <span class="cover-about-icon" aria-hidden="true">🎁</span>
+            <span>小彩蛋</span>
+        </button>
     </div>
 
-    <!-- 关于游戏弹窗 -->
     <div id="modal-about-game" class="about-game-overlay hidden">
-        <div class="about-game-modal">
-            <button id="btn-close-about" class="about-game-close">&times;</button>
+        <section class="about-game-modal creator-easter-egg" role="dialog" aria-modal="true" aria-labelledby="easter-egg-title">
+            <button type="button" id="btn-close-about" class="about-game-close" aria-label="关闭小彩蛋">&times;</button>
             <div class="about-game-content">
-                <div class="about-game-title">🎮 关于游戏</div>
-                <div class="about-game-text">
-                    <p>感谢你玩这个游戏！</p>
-                    <p>《裸辞模拟器》是一个关于勇气、选择和自我探索的文字冒险游戏。希望它能带给你一些思考，也带给你一些快乐。</p>
-                    <p>无论你是正在上班、刚刚裸辞、还是正在犹豫——祝你都能找到属于自己的答案。</p>
+                <h2 id="easter-egg-title" class="about-game-title">🎁 小彩蛋</h2>
+                <p class="creator-easter-egg-author">关注阿祖玩AI</p>
+                <div class="creator-profiles">
+                    <a class="creator-profile" href="assets/online/azu-xiaohongshu.jpg" target="_blank" rel="noopener" aria-label="查看小红书主页二维码原图">
+                        <span class="creator-profile-name">小红书</span>
+                        <span class="creator-profile-code creator-profile-code-xiaohongshu">
+                            <img src="assets/online/azu-xiaohongshu.jpg" alt="阿祖玩AI的小红书主页二维码" loading="lazy" decoding="async">
+                        </span>
+                    </a>
+                    <a class="creator-profile" href="assets/online/azu-douyin.jpg" target="_blank" rel="noopener" aria-label="查看抖音主页二维码原图">
+                        <span class="creator-profile-name">抖音</span>
+                        <span class="creator-profile-code creator-profile-code-douyin">
+                            <img src="assets/online/azu-douyin.jpg" alt="阿祖玩AI的抖音主页二维码" loading="lazy" decoding="async">
+                        </span>
+                    </a>
                 </div>
-                <div class="about-game-qr">
-                    <img src="assets/online/tip-qr.jpg" alt="赞赏码">
-                </div>
-                <div class="about-game-footer">
-                    <p>如果觉得好玩，欢迎请作者喝杯咖啡 ☕</p>
-                </div>
+                <p class="creator-easter-egg-hint">点二维码查看原图</p>
             </div>
-        </div>
+        </section>
     </div>
 
     <!-- 辞职信画面 -->

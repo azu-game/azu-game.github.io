@@ -43,37 +43,37 @@ class App {
             this.ui.showScreen('start');
         });
 
-        // 关于游戏弹窗
+        // 封面小彩蛋
+        const cover = document.getElementById('screen-start');
         const aboutBtn = document.getElementById('btn-about-game');
         const aboutModal = document.getElementById('modal-about-game');
         const closeAboutBtn = document.getElementById('btn-close-about');
-        if (aboutBtn && aboutModal) {
-            aboutBtn.addEventListener('click', () => {
-                this.ui.getSfx().play('click');
-                aboutModal.classList.remove('hidden');
-            });
-            if (closeAboutBtn) {
-                closeAboutBtn.addEventListener('click', () => {
-                    this.ui.getSfx().play('click');
-                    aboutModal.classList.add('fade-out');
-                    setTimeout(() => {
-                        aboutModal.classList.add('hidden');
-                        aboutModal.classList.remove('fade-out');
-                    }, 300);
-                });
-            }
-            // 点击遮罩层关闭
-            aboutModal.addEventListener('click', (e) => {
-                if (e.target === aboutModal) {
-                    this.ui.getSfx().play('click');
-                    aboutModal.classList.add('fade-out');
-                    setTimeout(() => {
-                        aboutModal.classList.add('hidden');
-                        aboutModal.classList.remove('fade-out');
-                    }, 300);
-                }
-            });
-        }
+        const closeAbout = () => {
+            if (aboutModal.classList.contains('fade-out')) return;
+            this.ui.getSfx().play('click');
+            aboutModal.classList.add('fade-out');
+            setTimeout(() => {
+                aboutModal.classList.add('hidden');
+                aboutModal.classList.remove('fade-out');
+                cover.inert = false;
+                aboutBtn.setAttribute('aria-expanded', 'false');
+                aboutBtn.focus();
+            }, 300);
+        };
+        aboutBtn.addEventListener('click', () => {
+            this.ui.getSfx().play('click');
+            aboutModal.classList.remove('hidden');
+            aboutBtn.setAttribute('aria-expanded', 'true');
+            cover.inert = true;
+            closeAboutBtn.focus();
+        });
+        closeAboutBtn.addEventListener('click', closeAbout);
+        aboutModal.addEventListener('click', e => {
+            if (e.target === aboutModal) closeAbout();
+        });
+        aboutModal.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeAbout();
+        });
 
         // [v20.0] 多周目快速开始按钮：直接显示，无需通关记录
         const ngPlusBtn = document.getElementById('btn-newgame-plus');

@@ -598,7 +598,7 @@ body::before {
     opacity: 0.8;
 }
 
-/* ===== 关于游戏 - 右上角按钮 ===== */
+/* ===== 小彩蛋 - 右上角按钮 ===== */
 .cover-about-link {
     position: absolute;
     top: 1rem;
@@ -639,7 +639,7 @@ body::before {
     text-shadow: 0 1px 6px rgba(100, 50, 200, 0.7), 0 0 10px rgba(139, 92, 246, 0.4);
 }
 
-/* ===== 关于游戏弹窗 ===== */
+/* ===== 小彩蛋弹窗 ===== */
 .about-game-overlay {
     position: fixed;
     inset: 0;
@@ -701,52 +701,6 @@ body::before {
     font-weight: 800;
     color: #fff;
     margin-bottom: 1rem;
-    letter-spacing: 0.02em;
-}
-.about-game-text {
-    margin-bottom: 1.25rem;
-}
-.about-game-text p {
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.8;
-    margin-bottom: 0.5rem;
-}
-.about-game-text p:last-child {
-    margin-bottom: 0;
-}
-.about-game-qr {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0.75rem;
-}
-.about-game-qr img {
-    width: 200px;
-    height: 200px;
-    border-radius: 12px;
-    object-fit: cover;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-}
-.about-game-qr-label {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-    letter-spacing: 0.03em;
-}
-.about-game-author {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 1rem;
-}
-.about-game-footer {
-    padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.about-game-footer p {
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.4);
     letter-spacing: 0.02em;
 }
 @keyframes bounce-slow {
@@ -3076,6 +3030,19 @@ button, .no-select { user-select: none; }
     margin-bottom: 8px;
     letter-spacing: 2px;
     text-shadow: none;
+}
+.cover-author-credit {
+    display: inline-block;
+    margin: 0 0 7px;
+    padding: 3px 9px;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #634396;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
 }
 .cover-subtitle-wrap {
     display: flex;
@@ -5682,7 +5649,7 @@ button, .no-select { user-select: none; }
     opacity: 0.8;
 }
 
-/* ===== 关于游戏 - 右上角按钮 ===== */
+/* ===== 小彩蛋 - 右上角按钮 ===== */
 .cover-about-link {
     position: absolute;
     top: 1rem;
@@ -5723,7 +5690,7 @@ button, .no-select { user-select: none; }
     text-shadow: 0 1px 6px rgba(100, 50, 200, 0.7), 0 0 10px rgba(139, 92, 246, 0.4);
 }
 
-/* ===== 关于游戏弹窗 ===== */
+/* ===== 小彩蛋弹窗 ===== */
 .about-game-overlay {
     position: fixed;
     inset: 0;
@@ -5787,49 +5754,72 @@ button, .no-select { user-select: none; }
     margin-bottom: 1rem;
     letter-spacing: 0.02em;
 }
-.about-game-text {
-    margin-bottom: 1.25rem;
+
+.creator-easter-egg {
+    width: calc(100% - 24px);
+    max-width: 410px;
+    padding: 24px clamp(12px, 5vw, 24px) 16px;
 }
-.about-game-text p {
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.8;
-    margin-bottom: 0.5rem;
+.creator-easter-egg .about-game-title {
+    margin: 0;
 }
-.about-game-text p:last-child {
-    margin-bottom: 0;
-}
-.about-game-qr {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0.75rem;
-}
-.about-game-qr img {
-    width: 200px;
-    height: 200px;
-    border-radius: 12px;
-    object-fit: cover;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-}
-.about-game-qr-label {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-    letter-spacing: 0.03em;
-}
-.about-game-author {
-    font-size: 0.8rem;
+.creator-easter-egg-author {
+    margin: 4px 0 16px;
+    color: #e8dcff;
+    font-size: 0.875rem;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 1rem;
 }
-.about-game-footer {
-    padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+.creator-profiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
 }
-.about-game-footer p {
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.4);
-    letter-spacing: 0.02em;
+.creator-profile {
+    display: grid;
+    gap: 7px;
+    align-content: start;
+    padding: 9px;
+    border: 1px solid rgba(221, 214, 254, 0.25);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    text-decoration: none;
+}
+.creator-profile:hover {
+    background: rgba(255, 255, 255, 0.17);
+}
+.creator-profile:focus-visible,
+.cover-about-link:focus-visible,
+.about-game-close:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 3px;
+}
+.creator-profile-name {
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+.creator-profile-code {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #fff;
+}
+.creator-profile-code img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 138%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+.creator-profile-code-xiaohongshu img {
+    width: 143%;
+}
+.creator-easter-egg-hint {
+    margin: 12px 0 0;
+    color: #d8cde8;
+    font-size: 0.75rem;
 }
