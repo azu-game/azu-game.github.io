@@ -3,7 +3,6 @@
  const icons={
  sound:'M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14',
  mute:'M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5',
- user:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20a8 7 0 0 1 13-5m1 2h5m-2.5-2.5v5',
  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
  map:'M3 3h18v18H3z M3 9h7v12m4-18v11h7 M5 6h2 M17 17h1',
  center:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v5m0 12v5M1 12h5m12 0h5M12 11v2'
@@ -56,13 +55,22 @@
   let secondFinger=null
   const who=button(right,'切换人物',e=>{
    if(secondFinger===null||!e.detail)$('costume').click()
-  },'user')
+  })
+  who.className='roleKey';who.textContent=''
+  const costume=$('costume')
+  for(const el of [who,costume])el.setAttribute('role','switch')
   who.onpointerdown=e=>{secondFinger=e.pointerType==='touch'&&!e.isPrimary?e.pointerId:null}
   who.onpointercancel=()=>{secondFinger=null}
   who.onpointerup=e=>{
    if(e.pointerId===secondFinger&&who.contains(document.elementFromPoint(e.clientX,e.clientY)))$('costume').click()
   }
-  const sync=()=>{who.title=$('costume').textContent;who.setAttribute('aria-label',who.title)}
+  const sync=()=>{
+   for(const el of [who,costume]){
+    el.title=costume.textContent
+    el.setAttribute('aria-label',el.title)
+    el.setAttribute('aria-checked',String(el.title==='换仕女'))
+   }
+  }
   new MutationObserver(sync).observe($('costume'),{childList:true});sync()
   music(right)
   if(hai){icon($('follow'),'center','镜头回正');music(document.querySelector('.head-actions'))}

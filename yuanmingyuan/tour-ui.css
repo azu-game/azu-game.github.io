@@ -94,3 +94,19 @@ button.musicKey{min-width:34px;min-height:34px;color:#7b3927;vertical-align:midd
  body.playing #game #stops #follow{display:none!important}
  .tour #map canvas,body.playing>canvas{touch-action:none}
 }
+/* One switch with two labeled positions. */
+.walkMenu div button.roleKey,#travel .bar button#costume,.head-actions button#costume{
+ font-size:0;letter-spacing:0;padding:0 5px;white-space:nowrap;touch-action:manipulation
+}
+.roleKey::before,.roleKey::after,#costume::before,#costume::after{
+ display:inline-block;vertical-align:middle;box-sizing:border-box;padding:0 5px;font:600 12px/27px "Songti SC",serif;background:#eae4d5;color:#574c3c
+}
+.roleKey::before,#costume::before{content:"仕女";border-radius:5px 0 0 5px}
+.roleKey::after,#costume::after{content:"书生";border-radius:0 5px 5px 0}
+:is(.roleKey,#costume)[aria-checked="false"]::before,:is(.roleKey,#costume)[aria-checked="true"]::after{background:#9e4028;color:#fff9eb}
+@media(orientation:portrait) and (max-width:368px){
+ .walkMenu{left:6px;right:6px}
+ .walkMenu div:first-child button{padding:0 6px;font-size:13px}
+ .walkMenu div button{min-width:35px}
+ .walkMenu div button.roleKey{padding:0 3px}
+}

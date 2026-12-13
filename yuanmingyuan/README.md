@@ -34,9 +34,9 @@
 | 漫游 | 右下摇杆前推行走、后拉倒退、左右转向，镜头自动跟随 | WASD 或方向键行走，鼠标拖动环顾 |
 | 总图 | 单指旋转，双指平移或缩放 | 拖动旋转，右键拖动平移，滚轮缩放 |
 
-竖屏漫游时，只用右下角的摇杆就能边走边看。镜头会跟着人物转向，在高楼前多留一点空间，在低矮院落里多看一点园路。点「看地图」回到当前位置的总图，点「选景点」打开列表。点景点名称可直接进入，点定位图标可在图上查看。左下角可切换附近落点，海晏堂还可以选择喷水时辰。
+竖屏漫游时，只用右下角的摇杆就能边走边看。站定后，在摇杆以外的画面左右滑动，人物和第三人称镜头一起转向。再向前推摇杆，人物就朝新方向走。走动时镜头会跟着人物转向，在高楼前多留一点空间，在低矮院落里多看一点园路。点「看地图」回到当前位置的总图，点「选景点」打开列表。点景点名称可直接进入，点定位图标可在图上查看。左下角可切换附近落点，海晏堂还可以选择喷水时辰。
 
-右上角的书本、人物和扬声器图标分别用于查看考据、切换角色和控制音乐。首次操作后开始播放，跨景区连续播放。允许本地存储时会记住角色和静音设置。
+右上角用「仕女 / 书生」切换角色，朱红色标出当前角色。点书本查看考据，点扬声器控制音乐。首次操作后开始播放，跨景区连续播放。允许本地存储时会记住角色和静音设置。
 
 ![两位可操作角色的正背面，红衣仕女持团扇，青衫书生持折扇](images/characters.jpg)
 
@@ -52,7 +52,7 @@ I used **Astra 6.3** to build a walkable, 3D papercraft interpretation of Yuanmi
 
 [Open the map above the main gate](https://azu-game.github.io/yuanmingyuan/) or [visit the zodiac fountains](https://azu-game.github.io/yuanmingyuan/#walk-220). Explore **13 walking routes** across three gardens as a lady carrying a round fan or a scholar with a folding fan. The interface is in Chinese.
 
-- **On mobile**, pinch to zoom on the map. Hold your phone upright and use the bottom-right joystick to walk forward, back up or turn. The camera follows automatically.
+- **On mobile**, pinch to zoom on the map. Hold your phone upright and use the bottom-right joystick to walk forward, back up or turn. The camera follows automatically. Stand still and swipe horizontally outside the joystick to turn your character and the camera together.
 - **On desktop**, move with WASD or the arrow keys and drag to look around.
 - **看地图** returns to the map. **选景点** opens the destination list. Select a red label with an arrow, then **进入漫游** to start walking. **考据** opens historical references where available.
 
@@ -60,7 +60,7 @@ The model combines maps, paintings and archaeological research from different pe
 
 ## 本地运行 · Run locally
 
-在此目录下启动静态服务器，然后打开 [localhost:8000](http://localhost:8000/)。请保留 HTML、CSS、JavaScript、音乐文件和考据图目录的相对位置。
+在此目录下启动静态服务器，然后打开 [localhost:8000](http://localhost:8000/)。请保留 HTML、CSS、JavaScript、音乐文件以及 model、images 和考据图目录的相对位置。
 
 Run the following command from this directory, then open [localhost:8000](http://localhost:8000/) in a modern browser with WebGL support.
 
