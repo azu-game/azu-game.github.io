@@ -4,7 +4,10 @@
 
 [从大宫门入园](https://azu-game.github.io/yuanmingyuan/) · [去海晏堂看喷泉](https://azu-game.github.io/yuanmingyuan/#walk-220) · [对照平面图](https://azu-game.github.io/yuanmingyuan/#plan) · [English](#english)
 
-![海晏堂漫游实景，手持团扇的仕女站在十二生肖喷泉前](images/haiyantang.jpg)
+<p align="center">
+  <img src="images/gate-portrait.jpg" width="40%" alt="大宫门竖屏漫游，右下角为行走摇杆">
+  <img src="images/haiyan-portrait.jpg" width="40%" alt="海晏堂竖屏漫游，左下角可选择时辰和落点">
+</p>
 
 我用 **Astra 6.3** 做了一座可以走进去的纸艺圆明园。翻看旧图时，我总想知道，站在大宫门前能望见几重屋檐？从海晏堂的水池边走上石阶，回头又能看见什么？
 
@@ -26,12 +29,14 @@
 
 ## 操作
 
-| 模式 | 手机（建议横屏） | 电脑 |
+| 模式 | 手机（竖屏优先） | 电脑 |
 | --- | --- | --- |
-| 漫游 | 左下摇杆行走，拖动画面环顾 | WASD 或方向键行走，鼠标拖动环顾 |
+| 漫游 | 右下摇杆行走，拖动画面环顾 | WASD 或方向键行走，鼠标拖动环顾 |
 | 总图 | 单指旋转，双指平移或缩放 | 拖动旋转，右键拖动平移，滚轮缩放 |
 
-点击「换书生」或「换仕女」可以原地换人。浏览器允许本地存储时，下次打开还会记住选择。
+竖屏漫游时，点「看地图」回到当前位置的总图，点「选景点」打开列表。点景点名称可直接进入，点定位图标可在图上查看。左下角可切换附近落点，海晏堂还可以选择喷水时辰。
+
+右上角的书本、人物和扬声器图标分别用于查看考据、切换角色和控制音乐。首次操作后开始播放，跨景区连续播放。允许本地存储时会记住角色和静音设置。
 
 ![两位可操作角色的正背面，红衣仕女持团扇，青衫书生持折扇](images/characters.jpg)
 
@@ -47,15 +52,15 @@ I used **Astra 6.3** to build a walkable, 3D papercraft interpretation of Yuanmi
 
 [Start at the main gate](https://azu-game.github.io/yuanmingyuan/) or [visit the zodiac fountains](https://azu-game.github.io/yuanmingyuan/#walk-220). Explore **13 walking routes** across three gardens as a lady carrying a round fan or a scholar with a folding fan. The interface is in Chinese.
 
-- **On mobile**, turn your phone sideways. Move with the joystick and drag the scene to look around.
+- **On mobile**, hold your phone upright. Move with the bottom-right joystick and drag the scene to look around.
 - **On desktop**, move with WASD or the arrow keys and drag to look around.
-- **三园总图** takes you to the map. Select a red label with an arrow, then **进入漫游** to start walking. **考据** opens historical references where available.
+- **看地图** returns to the map. **选景点** opens the destination list. Select a red label with an arrow, then **进入漫游** to start walking. **考据** opens historical references where available.
 
 The model combines maps, paintings and archaeological research from different periods. Building heights, colors and planting involve artistic interpretation. The tour focuses on outdoor spaces.
 
 ## 本地运行 · Run locally
 
-在此目录下启动静态服务器，然后打开 [localhost:8000](http://localhost:8000/)。请保留 HTML 文件和考据图目录的相对位置。
+在此目录下启动静态服务器，然后打开 [localhost:8000](http://localhost:8000/)。请保留 HTML、CSS、JavaScript、音乐文件和考据图目录的相对位置。
 
 Run the following command from this directory, then open [localhost:8000](http://localhost:8000/) in a modern browser with WebGL support.
 

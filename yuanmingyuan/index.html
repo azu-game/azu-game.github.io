@@ -130,11 +130,7 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 @media(max-width:760px),(max-height:575px){#current a{padding:6px 9px;font-size:12px}#itineraries{padding:0 14px}#itineraries article{padding:10px 0;gap:7px}#itineraries h3{font-size:16px}#itineraries :is(button,a){padding:7px 10px;font-size:13px}#travel .bar :is(button,select){font-size:13px;min-height:36px;padding:0 10px}#travel{--inset:max(11px,env(safe-area-inset-left),env(safe-area-inset-right))}#pad{width:104px;height:104px}#travel small{font-size:10px}}
 @media(max-height:575px){header{padding-bottom:0}.tools{gap:9px}.logo span{display:none}#routes{padding:5px 8px}}
 @media(max-height:575px) and (max-width:730px){.logo h1{display:none}nav button{font-size:12px;padding:0 4px}}
-@media(orientation:portrait) and (max-width:950px){
- .tour #map,.tour #travel{width:100dvh;height:100vw;left:100vw;top:0;bottom:auto;right:auto;transform:rotate(90deg);transform-origin:0 0}
- #travel{--inset:max(11px,env(safe-area-inset-top),env(safe-area-inset-bottom))}
- #travel .bar select{max-width:34vw}
-}
+
 @media(max-height:450px){#travel .bar :is(button,select){padding:0 9px;font-size:12px}}
 
 #recordDetail img{aspect-ratio:1.28;object-fit:contain;background:#f0e8d7}
@@ -146,12 +142,7 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 @media(max-width:420px){#routeList .line{padding:9px 8px 9px 16px}#routeList .line h2{font-size:18px}#recordDetail{padding:2px 15px 18px}#recordDetail p{font-size:15px}}
 @media(max-width:340px){#routeList .line h2{font-size:15px}}
 @media(orientation:portrait) and (max-width:950px){.tour #routeList,.tour #record,.tour #sources{max-height:89dvh}}
-@media(orientation:portrait) and (max-width:950px){
- .tour :is(#routeList,#record,#sources){position:fixed;inset:auto;left:50%;top:50%;margin:0;width:min(540px,93dvh);max-width:93dvh;max-height:91vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:50% 50%;overflow-y:auto;overscroll-behavior:contain}
- .tour :is(#routeList,#record) .line{padding:7px 10px 7px 16px}
- .tour :is(#routeList,#record) .line h2{font-size:18px}
- .tour #recordDetail p{font-size:14px;line-height:1.68;margin:7px 0 12px}
-}
+
 @media(max-height:520px){
  #recordDetail p{font-size:14px;line-height:1.65;margin:5px 0 10px}
  #recordDetail img{max-height:35dvh}
@@ -196,27 +187,27 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 }
 @media(max-height:470px){#current{width:min(207px,34vw);padding:9px 10px;gap:3px}#current .reading{gap:5px}#current .reading :is(a,button){font-size:12px;padding:4px 6px}#current h2{font-size:17px}}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23a0442c'/%3E%3Ctext x='5' y='31' font-size='30' fill='white'%3E园%3C/text%3E%3C/svg%3E">
-<style>@media(orientation:landscape) and (max-height:575px){header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#zoom{right:max(9px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}#travel .bar{top:12px}}</style></head>
+<style>@media(orientation:landscape) and (max-height:575px){header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#zoom{right:max(9px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}#travel .bar{top:12px}}</style><link rel="stylesheet" href="tour-ui.css"><script defer src="tour-ui.js"></script></head>
 <body>
 <header><button class="logo" title="回到大宫门"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" aria-hidden="true"><rect width="34" height="36" rx="3" fill="#a0442c"/><g stroke="#fffbed" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M4 12Q11 12 17 5Q23 12 30 12H4M7 15H27M9 15V23M25 15V23M14 15V22H20V15M5 24H29M5 28Q8 26 11 28T17 28T23 28T29 28"/></g></svg><h1>圆明三园</h1><span>纸模全览</span></button>
 <nav aria-label="切换分园"><button class="on">正门</button><button>全园</button><button>圆明园</button><button>长春园</button><button>绮春园</button></nav>
 <div class="tools"><button id="routes">漫游</button><button id="search" aria-label="搜索景名"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>搜索景名</span><kbd>/</kbd></button><button id="info">考据</button></div></header>
 <div id="stock"></div><main id="map"><svg id="spots" xmlns="http://www.w3.org/2000/svg" aria-label="景名"></svg></main>
 <section id="travel" hidden aria-label="景区漫游">
- <div class="bar left"><button id="leave">‹ 三园总图</button><button id="fromWalk">全览</button><button id="changeWalk">换景</button><button id="costume" type="button">换书生</button></div>
+ <div class="bar left"><button id="leave">‹ 三园总图</button><button id="fromWalk">看地图</button><button id="changeWalk">选景点</button><button id="costume" type="button">换书生</button></div>
  <div class="bar right"><select id="stops" aria-label="切换落点"></select><button id="notes">考据</button></div>
  <div id="pad" aria-label="行走摇杆" role="group"><b></b><i></i></div>
  <small>阿祖玩AI原创</small>
 </section>
-<dialog id="routeList"><div class="line"><h2>重点景区</h2><button class="close" aria-label="关闭">×</button></div><div id="itineraries"></div></dialog>
+<dialog id="routeList"><div class="line"><h2>选择景点</h2><button class="close" aria-label="关闭">×</button></div><div id="itineraries"></div></dialog>
 <dialog id="record"><div class="line"><h2 id="recordTitle"></h2><button class="close" aria-label="关闭">×</button></div><div id="recordDetail"></div></dialog>
 <div id="cover"><div><div class="stamp">园</div><h2>圆明三园</h2><p id="loading">展开三园底图</p><div class="rail"><i id="loadBar"></i></div><a id="fallback" href="#plan" hidden>查看平面图</a></div></div>
 <div id="tip"><b>圆明三园 · 纸模总图</b><span>1860 年前夕 · 历史格局研究稿</span></div>
-<div id="current" hidden aria-live="polite"><button aria-label="取消选中">×</button><small></small><h2></h2><p id="abstract"></p><div class="reading"><button id="readPlace" aria-haspopup="dialog">详细介绍</button><a hidden>进入漫游 ↗</a></div></div>
+<div id="current" hidden aria-live="polite"><button aria-label="取消选中">×</button><small></small><h2></h2><p id="abstract"></p><div class="reading"><button id="readPlace" aria-haspopup="dialog">详细介绍</button><a hidden>进入漫游</a></div></div>
 <svg id="compass" width="40" height="67" viewBox="0 0 40 67" aria-label="上北下南"><text x="20" y="13" fill="#204639" font-size="14" text-anchor="middle">北</text><circle cx="20" cy="42" r="17.2" stroke="#a3ad9e" fill="#faf8f1"/><path d="M20 19L29 52L20 46L11 52Z" fill="#315748"/><path d="M20 19V46L11 52Z" fill="#ad4930"/></svg>
 <div id="ruler"><span></span><div></div></div>
 <div id="zoom"><button id="pan" title="平移地图" aria-label="切换到平移" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 12H21M12 3V21M6 9L3 12L6 15M18 9L21 12L18 15M9 6L12 3L15 6M9 18L12 21L15 18"/></svg></button><button id="plus" aria-label="放大" title="放大">+</button><button id="minus" aria-label="缩小" title="缩小">−</button><button id="toggle" aria-pressed="true" aria-label="显隐景名" title="显隐景名">名</button><button id="reset" aria-label="回到总图" title="回到总图"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
-<footer><div id="instructions">拖动旋转　·　右键平移　·　滚轮缩放</div><span class="note"><button id="toHai">海晏堂水法 ↗</button></span><div class="acts"><a href="#plan">对照平面图 ↗</a></div></footer>
+<footer><div id="instructions">拖动旋转　·　右键平移　·　滚轮缩放</div><span class="note"><button id="toHai">海晏堂水法</button></span><div class="acts"><a href="#plan">对照平面图</a></div></footer>
 <dialog id="story" aria-labelledby="storyTitle"><div class="line"><div><small id="storyGarden"></small><h2 id="storyTitle"></h2></div><button class="close" aria-label="关闭详细介绍">×</button></div><div id="storyBody"></div><button id="toRecord" hidden>查看考据与对照图</button></dialog><dialog id="catalog" aria-label="景名索引"><div class="line"><input id="query" type="search" placeholder="搜索景名、别名或园名" autocomplete="off" aria-label="搜索景名、别名或园名"><button class="close" aria-label="关闭搜索">×</button></div><div id="count"></div><div id="results"></div></dialog>
 <dialog id="sources"><div class="line"><h2>纸模考据</h2><button class="close" aria-label="关闭考据">×</button></div>
 <p>仕女与书生均为纸艺创作形象。仕女衣饰与高髻参考<a target="_blank" rel="noopener" href="https://www.dpm.org.cn/collection/paint/231820.html">故宫博物院藏《雍亲王题书堂深居图》</a>。人物比例和游览路线为展示设定。</p><p>圆明园在西，长春园在东，绮春园在东南。图以 1860 年劫焚前夕为目标，按历史研究图的分期图例保留当时可考的建筑平面，略去已拆改的早期轮廓及现代仿建。景名取通行名称，部分旧名可用搜索查找。</p>
@@ -6492,13 +6483,17 @@ const routes=[
  [141,'方壶胜境'],[211,'海岳开襟'],[202,'如园延清堂'],[132,'澹泊宁静'],[306,'涵秋馆'],[305,'凤麟洲']
 ]
 const shelf=$('routeList'),stops=$('stops'),pad=$('pad'),record=$('record')
+function asAction(btn){
+ btn.removeAttribute('href');btn.tabIndex=0;btn.setAttribute('role','button')
+ btn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click()}}
+}
 function updateEntry(id){
  let btn=current.querySelector('a')
  btn.hidden=id!==220&&!sites.has(id)
- btn.href=id===220?'#walk-220':'#walk-'+id
+ asAction(btn)
  const resume=!walkingMode&&travel.resume?.id===id
- btn.textContent=(resume?'继续':'进入')+'漫游 ↗'
- btn.onclick=id===220?null:e=>{e.preventDefault();enterWalk(id,resume)}
+ btn.textContent=(resume?'继续':'进入')+'漫游'
+ btn.onclick=()=>id===220?openVisit('#walk-220'):enterWalk(id,resume)
 }
 function pickNear(x,y){
  let best=null,d=1
@@ -6518,10 +6513,18 @@ function routesMenu(){
   if(id!==220&&!sites.has(id))continue
   let row=document.createElement('article')
   row.innerHTML='<div><small>'+gardenNames[floor(id/100)]+'</small><h3>'+name+'</h3></div><button>全览</button><a>漫游</a>'
-  row.querySelector('button').onclick=()=>{shelf.close();if(walkingMode)returnMap(id);else locate(id)}
-  let btn=row.querySelector('a');btn.href=id===220?'#walk-220':'#walk-'+id
+  row.querySelector('button').onclick=()=>{shelf.close();if(innerCourt)endCourt();if(walkingMode)returnMap(id);else locate(id)}
+  let btn=row.querySelector('a');asAction(btn)
   btn.dataset.route=id
-  if(id!==220)btn.onclick=e=>{e.preventDefault();shelf.close();enterWalk(id)}
+  btn.setAttribute('aria-label','漫游 · '+name)
+  row.querySelector('button').setAttribute('aria-label','在地图上查看'+name)
+  row.querySelector('div').onclick=()=>btn.click()
+  btn.onclick=e=>{
+   e.preventDefault();shelf.close()
+   if(id===220){if(!innerCourt)openVisit('#walk-220');return}
+   if(innerCourt)endCourt()
+   enterWalk(id)
+  }
   list.appendChild(row)
  }
  shelf.showModal();shelf.scrollTop=0
@@ -6719,8 +6722,8 @@ function approachFraming(t,r){
 function sizeWalk(){
  const t=travel
  t.w=board.clientWidth;t.h=board.clientHeight
- t.rot=matchMedia('(orientation: portrait) and (max-width:950px)').matches
- t.cam.aspect=t.w/t.h;t.cam.fov=t.baseFov=t.w/t.h>1.93?44:47;t.cam.updateProjectionMatrix()
+ t.rot=false
+ t.cam.aspect=t.w/t.h;t.cam.fov=t.baseFov=t.w<t.h?64:t.w/t.h>1.93?44:47;t.cam.updateProjectionMatrix()
  renderer.setPixelRatio(min(devicePixelRatio,Math.min(1.75,sqrt(2200000/(t.w*t.h)))))
  renderer.setSize(t.w,t.h,false);t.changed=true
 }
@@ -6840,13 +6843,13 @@ function drawWalk(dt){
  limit=turnClearance(t,limit)
  t.boom=t.boom>limit?limit:min(limit,t.boom+dt*(1.24*t.dist))
  let r=t.boom,v=max(2.25+2.79*clamp(1-r/5.1,0,1),.52+r*slope)
- let offset=.201
+ let offset=t.w<t.h?.245:.201
  if(ar.key==='gate'){
   const f=approachFraming(t,r)
-  const target=mix(t.baseFov,f.view+max(0,t.baseFov-44),f.strength)
+  const target=mix(t.baseFov,f.view+max(0,t.baseFov-44)+(t.w<t.h?8:0),f.strength)
   if(abs(t.cam.fov-target)>.009){t.cam.fov=target;t.cam.updateProjectionMatrix()}
   v=mix(v,max(2.15,f.rise+12*(t.tilt-.098)),f.strength)
-  offset=mix(offset,f.bias,f.strength)
+  offset=mix(offset,t.w<t.h?.184:f.bias,f.strength)
  }
  if(ceil<3.49&&r>7&&lastPassage<0)r=7
  // Start easing under an open gateway before the camera reaches its beam.
@@ -7020,7 +7023,7 @@ function explainPlace(i){
  walkLink.hidden=!open
  if(open){
   if($('map'))updateEntry(i)
-  else{walkLink.href=i===220?'#walk-220':'#walk-'+i;walkLink.textContent='进入漫游 ↗'}
+  else{walkLink.href=i===220?'#walk-220':'#walk-'+i;walkLink.textContent='进入漫游'}
  }
  introControl.setAttribute('aria-label',focusName(i)+'详细介绍')
 }
@@ -7084,22 +7087,24 @@ async function openCourt(kind){
 }
 addEventListener('message',e=>{
  if(!innerCourt||e.source!==innerCourt.contentWindow)return
- if(e.origin===location.origin&&e.data?.ymyRole){dress(e.data.ymyRole);return}
+ if(e.origin!==location.origin)return
+ if(e.data?.openRoutes){routesMenu();return}
+ if(e.data?.ymyRole){dress(e.data.ymyRole);return}
  let visit=e.data?.visitGarden
  if(typeof visit==='string'&&/^(walk-)?[0-9]+$/.test(visit)){
-  if(visit==='0'){endCourt();history.replaceState(null,'',location.href.split('#')[0]);entrance(false)}
-  else location.hash='#'+visit
+  if(visit==='0'){endCourt();choose(0,false)}
+  else openVisit('#'+visit)
  }
 })
 
-function openVisit(){
+function openVisit(hash=location.hash){
  endCourt()
- if(location.hash==='#plan'){if(walkingMode)returnMap(0);openCourt('plan');return}
+ if(hash==='#plan'){if(walkingMode)returnMap(0);openCourt('plan');return}
 
- const fragment=location.hash.replace(/^#fixed-/,'#walk-').replace(/^#map-(\d+)-fixed$/,'#$1')
- if(fragment!==location.hash){try{history.replaceState(null,'',fragment)}catch{}}
+ const fragment=hash.replace(/^#fixed-/,'#walk-').replace(/^#map-(\d+)-fixed$/,'#$1')
+
  const route=fragment.match(/^#(?:(walk)-)?(\d+)$/)
- if(!route){if(!location.hash&&walkingMode){returnMap(0);entrance(false)}return}
+ if(!route){if(!hash&&walkingMode){returnMap(0);entrance(false)}return}
  const [,method,code]=route,id=+code
  if(!byId.has(id))return
  for(let d of document.querySelectorAll('dialog[open]'))d.close()
@@ -7110,7 +7115,9 @@ function openVisit(){
  if(walkingMode)returnMap(id);else locate(id,false)
 }
 if(location.hash)openVisit();else enterWalk(147)
-addEventListener('hashchange',openVisit)
+addEventListener('hashchange',()=>openVisit())
+const planControl=document.querySelector('footer .acts a')
+asAction(planControl);planControl.onclick=()=>openVisit('#plan')
 $('cover').hidden=true
 
 })().catch(e=>{console.error(e);document.getElementById("cover").hidden=false;document.getElementById("loading").textContent="纸模暂时无法显示，请检查浏览器是否支持 WebGL。";document.getElementById("fallback").href="plan.html";document.getElementById("fallback").hidden=false})</script></body></html>

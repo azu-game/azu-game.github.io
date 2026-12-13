@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2ebd8">
 <link rel="icon" href="data:,">
 <title>海晏堂 · 长春园纸艺游园</title>
@@ -183,8 +183,8 @@ body:not(.mobile) #book #home{display:inline-block;margin-left:auto;font-size:11
 body:not(.mobile) #book .tools{gap:4px}
 body:not(.mobile) #book .tools button{padding:7px 6px}
 body.compact #book .tools button{padding:6px 2px;font-size:11px}
-body:not(.playing) #costume{display:none}#costume{white-space:nowrap;letter-spacing:0;font-size:12px;padding:6px}</style>
-<header class="paper"><div class="brand"><mark>◈</mark>海晏堂<small>圆明三园 · 长春园</small></div><div id="switch"><button id="wide" class="on">全览</button><button id="roam">漫游</button></div><div class="head-actions"><span id="locale">西洋楼　 /　 纸艺游园</span><button id="info">史料索引</button><button id="costume" type="button">换书生</button><button id="atlasBtn">游园图册 · M</button></div></header>
+body:not(.playing) #costume{display:none}#costume{white-space:nowrap;letter-spacing:0;font-size:12px;padding:6px}</style><link rel="stylesheet" href="tour-ui.css"><script defer src="tour-ui.js"></script>
+<header class="paper"><div class="brand"><mark>◈</mark>海晏堂<small>圆明三园 · 长春园</small></div><div id="switch"><button id="wide" class="on">看地图</button><button id="roam">漫游</button></div><div class="head-actions"><span id="locale">西洋楼　 /　 纸艺游园</span><button id="info">史料索引</button><button id="costume" type="button">换书生</button><button id="atlasBtn">游园图册 · M</button></div></header>
 <div id="veil"></div><div class="pins" id="pins"></div>
 <div class="folio paper" id="book"><button id="closeBook" aria-label="收起纸页">−</button><div class="location">长春园　 /　 西洋楼</div><h1>海晏堂</h1><p id="hallBrief"></p><div class="tools"><button id="hallRead" aria-haspopup="dialog">详细介绍</button><button id="walk">开始漫游</button><button id="home">回到全览</button><button id="infoView">考据</button></div></div>
 <button id="unfold" hidden>展开纸页</button>
@@ -78177,8 +78177,8 @@ function makeHorizon(T,range){
 let yaw,pitch,zoom,target,active,filter=false,drag,frame;
 let rotated=false,mobileScreen=false
 function layout(){
- mobileScreen=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||Math.min(window.innerWidth,window.innerHeight)<550
- rotated=mobileScreen&&window.innerHeight>window.innerWidth
+ mobileScreen=innerHeight>innerWidth||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||Math.min(window.innerWidth,window.innerHeight)<550
+ rotated=false
  document.body.classList.toggle('mobile',mobileScreen)
  document.body.classList.toggle('twist',rotated)
  document.body.classList.toggle('compact',mobileScreen&&Math.max(window.innerWidth,window.innerHeight)<720)
@@ -78404,7 +78404,7 @@ function renderWalk(sample=performance.now()){
  const region=pz< -14.5?'东庭':pz<0?'蓄水楼外':py>=3?'西楼平台':'西庭';
  const where=region+' · '+(performance.now()<manualUntil?'手动环顾':'自动跟随')
  if($('where').textContent!==where)$('where').textContent=where
- let a=vw()/vh(),f=a<1?62:44;if(pc.aspect!==a||pc.fov!==f){pc.aspect=a;pc.fov=f;pc.updateProjectionMatrix()}
+ let a=vw()/vh(),f=a<1?65:44;if(pc.aspect!==a||pc.fov!==f){pc.aspect=a;pc.fov=f;pc.updateProjectionMatrix()}
  visitor.pose(sample*.001,stride/(Math.PI*2),walking?.94:0,0,0,.7,.125);doll.visible=true;doll.position.set(px,py+.006,pz);
  let dt=clamp((sample-lastTime)/1000,0,.108);lastTime=sample;
  let dx=Math.sin(look),dz=Math.cos(look),angle=Math.atan(.513*Math.tan(pc.fov*Math.PI/360)),base=clamp(tilt+angle,.135,1.23),limit=dist;
@@ -78543,7 +78543,7 @@ function orient(){
  let walk=play;
  $('wide').classList.toggle('on',!walk);$('roam').classList.toggle('on',walk);
  $('wide').setAttribute('aria-pressed',!walk);$('roam').setAttribute('aria-pressed',walk);
- $('tip').textContent=(smallView()||navigator.maxTouchPoints)?(walk?'左摇杆移动 · 右侧拖动环顾 · 双指缩放':'单指旋转 · 双指缩放'):(walk?'WASD / 方向键 · 拖动环顾 · 滚轮缩放':'拖动旋转 · 滚轮缩放 · 右键平移');
+ $('tip').textContent=(smallView()||navigator.maxTouchPoints)?(walk?'摇杆移动 · 拖动环顾 · 双指缩放':'单指旋转 · 双指缩放'):(walk?'WASD / 方向键 · 拖动环顾 · 滚轮缩放':'拖动旋转 · 滚轮缩放 · 右键平移');
  document.querySelector('aside').hidden=true
 }
 function pinUpdate(){
@@ -78633,7 +78633,11 @@ function begin(){
  if(selected>=0)jump(places[selected][3]);else if(pos){[px,py,pz,look,tilt,dist,doll.rotation.y]=pos;dist=8;boom=1;lensLift=null;draw()}
  visited=true
 }
-$('wide').onclick=$('home').onclick=()=>choose(-1);$('walk').onclick=$('roam').onclick=begin;
+function toGarden(id){
+   if(parent===window)choose(-1)
+   else parent.postMessage({visitGarden:String(id)},location.origin)
+  }
+  $('wide').onclick=$('home').onclick=()=>toGarden(220);$('walk').onclick=$('roam').onclick=begin;
 
 function atlas(){
  if($('atlas').open){$('atlas').close();return}padReset();
@@ -78653,7 +78657,7 @@ el.addEventListener('pointerdown',e=>{fingers.set(e.pointerId,[e.clientX,e.clien
 el.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId))return;fingers.set(e.pointerId,[e.clientX,e.clientY]);if(pinch&&fingers.size===2){let [a,b]=fingers.values(),ratio=Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))/Math.max(1,pinch[0]);if(play){dist=clamp(pinch[1]/ratio,2.2,8);touchLook()}else zoom=clamp(pinch[1]*ratio,.35,5);draw()}});
 for(let evt of ['pointercancel','pointerup','lostpointercapture'])el.addEventListener(evt,e=>{fingers.delete(e.pointerId);pinch=null});
 
-onkeydown=e=>{if($('compareZoom').open||$('hallStory').open)return;if(e.code==='KeyM'){atlas();return}if($('atlas').open||$('compareZoom').open)return;if(e.code==='Escape'){if(!document.querySelector('aside').hidden){$('x').click();return}choose(-1);return}prevKey(e)};
+onkeydown=e=>{if($('compareZoom').open||$('hallStory').open)return;if(e.code==='KeyM'){atlas();return}if($('atlas').open||$('compareZoom').open)return;if(e.code==='Escape'){if(!document.querySelector('aside').hidden){$('x').click();return}toGarden(220);return}prevKey(e)};
 const initWheel=el.onwheel;el.onwheel=e=>{cancelAnimationFrame(motion);initWheel(e)};
 el.addEventListener('pointerdown',()=>cancelAnimationFrame(motion));
 onresize=()=>{layout();padReset();drag=null;fingers.clear();pinch=null;fit();orient();if(!play&&active==='reset')choose(selected,false)};
@@ -78667,7 +78671,7 @@ $('zoomClose').onclick=()=>$('compareZoom').close();
 choose(-1,false);fit();requestAnimationFrame(overviewWater)
 {
  const back=document.createElement('a');
- back.href='#220';back.onclick=e=>{e.preventDefault();parent.postMessage({visitGarden:'220'},'*')};back.title='返回圆明三园纸模总图';back.className='brand back-to-map';
+ back.tabIndex=0;back.onclick=e=>{e.preventDefault();toGarden(0)};back.title='返回圆明三园纸模总图';back.className='brand back-to-map';
  back.innerHTML='<mark>‹</mark> 三园总图<small>海晏堂</small>';
  document.querySelector('header .brand').replaceWith(back);
  begin()

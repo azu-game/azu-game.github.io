@@ -1,0 +1,93 @@
+button.musicKey,.walkMenu button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+button.musicKey{min-width:34px;min-height:34px;color:#7b3927;vertical-align:middle;padding:0}
+.walkMenu{display:none}
+@media(max-width:800px){
+ header .tools{gap:8px}
+ header .tools #search span,header .logo span{display:none}
+ header .tools button.musicKey{width:32px;min-width:32px}
+}
+@media(max-width:370px){
+ header .tools{gap:5px}
+ header .logo h1{font-size:17px}
+ header .logo svg{display:none}
+}
+@media(orientation:portrait){
+ .walkMenu{position:fixed;display:flex;justify-content:space-between;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;z-index:20;pointer-events:none}
+ .walkMenu>div,.tour #travel .bar.right,body.playing #game :is(#stops,#fountain){
+  display:flex;align-items:center;gap:0;pointer-events:auto;box-sizing:border-box;background:#fff9ebf2;border:1px solid #96663844;box-shadow:0 2px 9px #45301426;border-radius:12px;padding:0;overflow:hidden
+ }
+ .walkMenu div button{font:600 14px "Songti SC",serif;color:#38473b;background:none;border:0;min-width:40px;height:42px;padding:0;letter-spacing:0}
+ .walkMenu div:first-child button{padding:0 8px}
+ .walkMenu div:first-child button:first-child,.walkMenu .musicKey{color:#983f29}
+ .walkMenu div button+button{border-left:1px solid #ab79432d}
+ .walkMenu button:active{background:#e7dbc2}
+ body.playing header,.tour #travel .bar.left,.tour #travel #notes,body.playing #game #next,body.playing #game #fountain label{display:none!important}
+ body.playing #navBar{background:transparent;border:none;color:#4b3827;text-shadow:0 0 4px #fff}
+ body.playing #navBar,.tour #travel small{bottom:max(6px,env(safe-area-inset-bottom));font-size:10px}
+ .tour #map,.tour #travel{inset:0;width:100%;height:100dvh}
+ .tour #travel .bar.right,body.playing #game :is(#stops,#fountain){position:fixed;left:max(16px,env(safe-area-inset-left));right:auto;top:auto;bottom:calc(44px + env(safe-area-inset-bottom));transform:none;flex-direction:row;z-index:12}
+ body.playing #game #fountain{bottom:calc(96px + env(safe-area-inset-bottom))}
+ .tour #travel .bar.right select,body.playing #game :is(#clock,#dest){max-width:40vw;height:42px;padding:0 9px;font-size:13px;letter-spacing:0;border:none;background:transparent;color:#394838}
+ body.playing #game #stops #follow{width:40px;min-height:42px;padding:0;border:0;border-left:1px solid #ad855444;background:none;color:#394838}
+ .tour #travel #pad,body.playing #game #pad{display:grid;position:fixed;left:auto;right:max(18px,env(safe-area-inset-right));bottom:calc(42px + env(safe-area-inset-bottom));width:clamp(94px,27vw,124px);height:clamp(94px,27vw,124px)}
+ .tour :is(#routeList,#record,#sources),body :is(#atlas,#hallStory,#compareZoom){width:min(94vw,520px);max-width:94vw;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+ #routeList #itineraries article{gap:6px}
+ #routeList #itineraries :is(a,button){white-space:nowrap;min-height:36px;display:grid;place-items:center}
+ #record #recordDetail>div,body.mobile #compareZoom #pair{display:grid;grid-template-columns:1fr}
+ #record #recordDetail img{max-height:32dvh;object-fit:contain}
+ #record #recordDetail .large img{max-height:none}
+ body.mobile #atlas #mapFrame{grid-template-columns:1fr;gap:8px}
+ body.mobile #atlas #plan{max-height:34dvh}
+ body.mobile #atlas #listing{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.mobile #atlas #listing button{white-space:normal;min-height:38px}
+ body.mobile #compareZoom #pair img{max-height:30dvh}
+}
+@media(orientation:portrait) and (max-width:800px){
+ body:not(.playing) header:has(nav){padding:env(safe-area-inset-top) 12px 46px}
+ :root{--top:calc(102px + env(safe-area-inset-top));--bottom:calc(40px + env(safe-area-inset-bottom))}
+ header nav{position:absolute;inset:auto 0 0;height:46px;justify-content:space-around;border-top:1px solid #dacfbf;transform:none}
+ header nav button{padding:0 4px;font-size:13px}
+ #current{max-width:calc(100vw - 74px);max-height:38dvh}
+ #zoom button{height:35px;width:35px}
+ #ruler{left:12px}
+}
+@media(orientation:portrait) and (max-width:355px){
+ .walkMenu{left:7px;right:7px}
+ .walkMenu div button{min-width:37px}
+ .walkMenu div:first-child button{padding:0 8px}
+ body.playing #game :is(#clock,#dest){max-width:35vw}
+}
+@media(orientation:portrait){
+ #routeList #itineraries article{position:relative;padding:12px 0}
+ #routeList #itineraries article>div{cursor:pointer}
+ #routeList #itineraries h3{font-size:16px;line-height:1.45}
+ #routeList #itineraries article>a{background:none;min-width:38px;border:0;padding:0;color:#9c4123;font-size:0}
+ #routeList #itineraries article>a:after{content:"›";font:26px/1 serif}
+ #routeList #itineraries article>button{color:#466258;border:none;background:none;font-size:0;padding:0 9px}
+ #routeList #itineraries article>button:before{content:"";width:18px;height:20px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23466258' stroke-width='1.8'%3E%3Cpath d='M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12Z'/%3E%3Ccircle cx='12' cy='10' r='2.7'/%3E%3C/svg%3E")}
+ #routeList #itineraries article:active{background:#f8efdd}
+ #instructions{display:none}
+ footer .note{display:none}
+ footer:has(.acts){justify-content:center}
+ body:not(.playing) header .logo h1{display:block}
+ #current{top:calc(var(--top) + 8px);left:9px}
+}
+@media(orientation:portrait) and (max-height:650px){
+ #current{padding:7px 10px;gap:2px}
+ #current small{display:none}
+ #current #abstract{font-size:12px}
+ #current .reading{margin-top:0}
+ #current h2{font-size:16px}
+}
+@media(orientation:landscape) and (max-width:740px){
+ #travel .bar.left #leave{display:none}
+ header .tools{gap:5px}
+ header .logo{display:none}
+}
+
+[role=button]{cursor:pointer}
+@media(orientation:portrait){
+ #routeList #itineraries article>button{align-content:center}
+ #routeList #itineraries article>a{align-content:center}
+ #routeList #itineraries article>a:after{line-height:36px}
+}
