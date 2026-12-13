@@ -51,7 +51,17 @@
   button(left,'选景点',()=>{if(main)$('changeWalk').click();else if(parent!==window)parent.postMessage({openRoutes:true},location.origin);else $('atlasBtn').click()})
   if(hai)button(right,'海晏堂图册',()=>$('atlasBtn').click(),'map')
   button(right,'考据',()=>$(hai?'infoView':'notes').click(),'book')
-  let who=button(right,'切换人物',()=>$('costume').click(),'user')
+  // Holding the joystick makes a second finger a non-primary pointer.
+  // Browsers may omit its click. Handle the release once, inside the icon.
+  let secondFinger=null
+  const who=button(right,'切换人物',e=>{
+   if(secondFinger===null||!e.detail)$('costume').click()
+  },'user')
+  who.onpointerdown=e=>{secondFinger=e.pointerType==='touch'&&!e.isPrimary?e.pointerId:null}
+  who.onpointercancel=()=>{secondFinger=null}
+  who.onpointerup=e=>{
+   if(e.pointerId===secondFinger&&who.contains(document.elementFromPoint(e.clientX,e.clientY)))$('costume').click()
+  }
   const sync=()=>{who.title=$('costume').textContent;who.setAttribute('aria-label',who.title)}
   new MutationObserver(sync).observe($('costume'),{childList:true});sync()
   music(right)

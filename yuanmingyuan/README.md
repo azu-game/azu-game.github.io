@@ -11,7 +11,7 @@
 
 我用 **Astra 6.3** 做了一座可以走进去的纸艺圆明园。翻看旧图时，我总想知道，站在大宫门前能望见几重屋檐？从海晏堂的水池边走上石阶，回头又能看见什么？
 
-这次，你可以自己去看。打开网页，从大宫门沿御路往里走，也可以拉远镜头，在圆明园、长春园和绮春园之间选一处落脚。希望这次漫游能让人记住，这座园子曾经是什么模样。
+打开网页，先从大宫门上空望进园里。点「圆明园大宫门」的红色标签，选「进入漫游」，就可以沿御路往里走。也可以点「全园」，在圆明园、长春园和绮春园之间选一处落脚。
 
 ## 第一次游园
 
@@ -34,7 +34,7 @@
 | 漫游 | 右下摇杆前推行走、后拉倒退、左右转向，镜头自动跟随 | WASD 或方向键行走，鼠标拖动环顾 |
 | 总图 | 单指旋转，双指平移或缩放 | 拖动旋转，右键拖动平移，滚轮缩放 |
 
-竖屏漫游时，点「看地图」回到当前位置的总图，点「选景点」打开列表。点景点名称可直接进入，点定位图标可在图上查看。左下角可切换附近落点，海晏堂还可以选择喷水时辰。
+竖屏漫游时，只用右下角的摇杆就能边走边看。镜头会跟着人物转向，在高楼前多留一点空间，在低矮院落里多看一点园路。点「看地图」回到当前位置的总图，点「选景点」打开列表。点景点名称可直接进入，点定位图标可在图上查看。左下角可切换附近落点，海晏堂还可以选择喷水时辰。
 
 右上角的书本、人物和扬声器图标分别用于查看考据、切换角色和控制音乐。首次操作后开始播放，跨景区连续播放。允许本地存储时会记住角色和静音设置。
 
@@ -50,9 +50,9 @@
 
 I used **Astra 6.3** to build a walkable, 3D papercraft interpretation of Yuanmingyuan, Beijing’s Old Summer Palace. I wanted to see the gardens from a visitor’s height. How many roofs could you see from the main gate? What would the fountains look like from the top of the steps at Haiyantang?
 
-[Start at the main gate](https://azu-game.github.io/yuanmingyuan/) or [visit the zodiac fountains](https://azu-game.github.io/yuanmingyuan/#walk-220). Explore **13 walking routes** across three gardens as a lady carrying a round fan or a scholar with a folding fan. The interface is in Chinese.
+[Open the map above the main gate](https://azu-game.github.io/yuanmingyuan/) or [visit the zodiac fountains](https://azu-game.github.io/yuanmingyuan/#walk-220). Explore **13 walking routes** across three gardens as a lady carrying a round fan or a scholar with a folding fan. The interface is in Chinese.
 
-- **On mobile**, hold your phone upright. Use the bottom-right joystick to walk forward, back up or turn. The camera follows automatically.
+- **On mobile**, pinch to zoom on the map. Hold your phone upright and use the bottom-right joystick to walk forward, back up or turn. The camera follows automatically.
 - **On desktop**, move with WASD or the arrow keys and drag to look around.
 - **看地图** returns to the map. **选景点** opens the destination list. Select a red label with an arrow, then **进入漫游** to start walking. **考据** opens historical references where available.
 

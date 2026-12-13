@@ -48,7 +48,6 @@ button.musicKey{min-width:34px;min-height:34px;color:#7b3927;vertical-align:midd
  header nav{position:absolute;inset:auto 0 0;height:46px;justify-content:space-around;border-top:1px solid #dacfbf;transform:none}
  header nav button{padding:0 4px;font-size:13px}
  #current{max-width:calc(100vw - 74px);max-height:38dvh}
- #zoom button{height:35px;width:35px}
  #ruler{left:12px}
 }
 @media(orientation:portrait) and (max-width:355px){

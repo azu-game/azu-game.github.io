@@ -19,9 +19,7 @@ footer{bottom:0;height:var(--bottom);border-top:1px solid var(--line);color:#546
 #spots text{font-family:var(--song);font-weight:700;text-anchor:middle;fill:#1f3733;stroke:var(--bg);stroke-width:4px;paint-order:stroke;stroke-linejoin:round;cursor:pointer;pointer-events:all}
 #spots text:hover,#spots text.chosen{fill:var(--red);stroke:#fffaf1}#spots text.water{fill:#1b6468;stroke:#a6d2d2;stroke-width:2px}
 #spots .gname{fill:#27483e;letter-spacing:3px}#spots .selected text{stroke:none;fill:white}
-#zoom{position:fixed;bottom:calc(var(--bottom) + 21px);right:24px;display:flex;flex-direction:column;gap:0;align-items:center;border:1px solid var(--line);border-radius:6px;background:#fffef8f2;box-shadow:0 3px 14px #3a301410;overflow:hidden}
-#zoom button{font:400 24px system-ui;width:44px;height:44px}#zoom button+button{border-top:1px solid var(--line)}#zoom #toggle{font:700 17px var(--song)}
-#toggle[aria-pressed="false"]{color:#9b9b90;text-decoration:line-through}#compass{position:fixed;top:calc(var(--top) + 27px);right:26px;pointer-events:none}
+#compass{position:fixed;top:calc(var(--top) + 27px);right:26px;pointer-events:none}
 #ruler{position:fixed;bottom:calc(var(--bottom) + 27px);left:28px;color:var(--ink);pointer-events:none;text-align:center;font:12px system-ui;text-shadow:0 1px var(--bg),1px 0 var(--bg),0 -1px var(--bg),-1px 0 var(--bg)}
 #ruler div{height:6px;background:linear-gradient(90deg,var(--ink) 25%,var(--bg) 25% 50%,var(--ink) 50% 75%,var(--bg) 75%);border:1px solid var(--ink);box-shadow:0 0 0 1px var(--bg);margin-top:5px}
 #tip{position:fixed;left:28px;bottom:calc(var(--bottom) + 78px);line-height:1.8;color:var(--mute);font-size:13px;pointer-events:none;background:#faf8f1e8}
@@ -45,12 +43,12 @@ dialog p{line-height:1.85;color:#42534d}dialog ul{line-height:2;padding-left:1.2
  header{padding:0 14px 47px}h1{font-size:21px}.logo{gap:8px}.logo svg{width:26px}
  nav{height:46px;bottom:0;left:0;right:0;transform:none;justify-content:space-around;border-top:1px solid #efecdf;gap:0}nav button{font-size:14px;padding:0 8px}
  .tools{font-size:13px;gap:12px}#search{border:none;padding:5px 0;background:none;gap:5px}#search svg{width:17px}#compass{width:31px;top:calc(var(--top) + 14px);right:14px}
- #tip{bottom:calc(var(--bottom) + 65px)}#ruler{bottom:calc(var(--bottom) + 18px);left:17px}#zoom{bottom:calc(var(--bottom) + 13px);right:13px}
- #zoom button{height:39px;width:39px}#current{left:12px;top:calc(var(--top) + 12px);gap:2px;padding:10px 36px 10px 12px;min-width:145px}
+ #tip{bottom:calc(var(--bottom) + 65px)}#ruler{bottom:calc(var(--bottom) + 18px);left:17px}
+ #current{left:12px;top:calc(var(--top) + 12px);gap:2px;padding:10px 36px 10px 12px;min-width:145px}
  #current h2{font-size:19px}#current button{top:6px;right:9px}#current small{font-size:11px}
  .note{display:none}footer{padding:0 12px env(safe-area-inset-bottom)}.legend{width:100%;justify-content:space-between;font-size:11px;gap:2px}.legend i{width:12px;height:8px;margin-right:4px}
 }
-@media(max-height:575px){:root{--top:49px;--bottom:0px}header{padding:0 12px}footer,#tip,.logo span,#search span{display:none}nav{position:static;transform:none;border:0;gap:1px;height:100%}nav button{font-size:13px;padding:0 7px}#compass{display:none}#zoom{right:8px;bottom:12px}#zoom button{height:32px;width:32px}#ruler{bottom:12px}#current{top:58px;left:8px}#current h2{font-size:16px}}
+@media(max-height:575px){:root{--top:49px;--bottom:0px}header{padding:0 12px}footer,#tip,.logo span,#search span{display:none}nav{position:static;transform:none;border:0;gap:1px;height:100%}nav button{font-size:13px;padding:0 7px}#compass{display:none}#ruler{bottom:12px}#current{top:58px;left:8px}#current h2{font-size:16px}}
 :root{--bg:#faf6e9;--line:#d4c6ab;--red:#a24429;--ink:#303f35;--bottom:46px;--top:69px}
 body{background:radial-gradient(ellipse at 41% 26%,#fff8e6 4%,#f2e8cf 58%,#e2d1b0 106%);height:100dvh;overflow:hidden}
 #stock{position:fixed;inset:0;opacity:.072;mix-blend-mode:multiply;pointer-events:none}
@@ -62,7 +60,7 @@ body{background:radial-gradient(ellipse at 41% 26%,#fff8e6 4%,#f2e8cf 58%,#e2d1b
 #cover p{color:#80694b;letter-spacing:2px;font-size:13px}
 #cover .stamp{border:2px solid var(--red);border-radius:7px;font:700 26px var(--song);padding:2px 4px;display:inline-block;color:var(--red);transform:rotate(-5deg)}
 #cover .rail{height:3px;background:#d9ceb7;width:220px;margin:20px auto}#loadBar{height:100%;display:block;width:1%;background:var(--red);transition:width .3s}
-#pan[aria-pressed="true"]{background:#93412c;color:white}#tip{background:none;text-shadow:0 1px 3px var(--bg)}
+#tip{background:none;text-shadow:0 1px 3px var(--bg)}
 #tip b{font:700 19px var(--song);letter-spacing:2px;margin-bottom:6px}
 #compass{pointer-events:auto;cursor:pointer;transform-origin:50% 62.69%}
 footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{color:var(--red)}
@@ -79,7 +77,6 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 #spots .estate{font-size:20px;letter-spacing:3px;text-shadow:0 1px 2px #fff9e6}
 #spots .hide{display:none}
 #current{top:calc(var(--top) + 23px);background:#fff9e9f2}
-#zoom{background:#fffaf0ec}
 @media(max-width:800px){:root{--top:104px;--bottom:calc(41px + env(safe-area-inset-bottom))}footer{font-size:11px}.acts a{font-size:11px}#tip b{font-size:17px}#tip{font-size:11px}#compass{width:30px;height:53px}#current{top:calc(var(--top) + 13px)}}
 @media(max-height:575px){:root{--top:49px;--bottom:0px}footer{display:none}}
 #spots .estate{stroke:#f8efd8;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round}
@@ -113,7 +110,7 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 #recordDetail figcaption{color:#80694b;margin:6px 0 12px;font-size:12px}
 #recordDetail a{display:inline-block;font-size:13px;margin:8px 13px 0 0}
 .tour #map,#travel{display:block;position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.tour :is(header,footer,#tip,#ruler,#spots,#current,#zoom,#compass){display:none!important}
+.tour :is(header,footer,#tip,#ruler,#spots,#current,#compass){display:none!important}
 #travel{pointer-events:none;--paper:#fff8e7eb;--inset:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));z-index:6}
 #travel .bar{position:absolute;top:var(--inset);pointer-events:auto;display:flex;align-items:stretch;background:var(--paper);border-radius:6px;box-shadow:0 2px 10px #21191122;border:1px solid #9f7a565e}
 #travel .left{left:var(--inset)}#travel .right{right:var(--inset)}
@@ -187,7 +184,7 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 }
 @media(max-height:470px){#current{width:min(207px,34vw);padding:9px 10px;gap:3px}#current .reading{gap:5px}#current .reading :is(a,button){font-size:12px;padding:4px 6px}#current h2{font-size:17px}}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23a0442c'/%3E%3Ctext x='5' y='31' font-size='30' fill='white'%3E园%3C/text%3E%3C/svg%3E">
-<style>@media(orientation:landscape) and (max-height:575px){header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#zoom{right:max(9px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}#travel .bar{top:12px}}</style><link rel="stylesheet" href="tour-ui.css"><script defer src="tour-ui.js"></script></head>
+<style>@media(orientation:landscape) and (max-height:575px){header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#travel .bar{top:12px}}</style><link rel="stylesheet" href="tour-ui.css"><script defer src="tour-ui.js"></script></head>
 <body>
 <header><button class="logo" title="回到大宫门"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" aria-hidden="true"><rect width="34" height="36" rx="3" fill="#a0442c"/><g stroke="#fffbed" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M4 12Q11 12 17 5Q23 12 30 12H4M7 15H27M9 15V23M25 15V23M14 15V22H20V15M5 24H29M5 28Q8 26 11 28T17 28T23 28T29 28"/></g></svg><h1>圆明三园</h1><span>纸模全览</span></button>
 <nav aria-label="切换分园"><button class="on">正门</button><button>全园</button><button>圆明园</button><button>长春园</button><button>绮春园</button></nav>
@@ -206,7 +203,6 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 <div id="current" hidden aria-live="polite"><button aria-label="取消选中">×</button><small></small><h2></h2><p id="abstract"></p><div class="reading"><button id="readPlace" aria-haspopup="dialog">详细介绍</button><a hidden>进入漫游</a></div></div>
 <svg id="compass" width="40" height="67" viewBox="0 0 40 67" aria-label="上北下南"><text x="20" y="13" fill="#204639" font-size="14" text-anchor="middle">北</text><circle cx="20" cy="42" r="17.2" stroke="#a3ad9e" fill="#faf8f1"/><path d="M20 19L29 52L20 46L11 52Z" fill="#315748"/><path d="M20 19V46L11 52Z" fill="#ad4930"/></svg>
 <div id="ruler"><span></span><div></div></div>
-<div id="zoom"><button id="pan" title="平移地图" aria-label="切换到平移" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 12H21M12 3V21M6 9L3 12L6 15M18 9L21 12L18 15M9 6L12 3L15 6M9 18L12 21L15 18"/></svg></button><button id="plus" aria-label="放大" title="放大">+</button><button id="minus" aria-label="缩小" title="缩小">−</button><button id="toggle" aria-pressed="true" aria-label="显隐景名" title="显隐景名">名</button><button id="reset" aria-label="回到总图" title="回到总图"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
 <footer><div id="instructions">拖动旋转　·　右键平移　·　滚轮缩放</div><span class="note"><button id="toHai">海晏堂水法</button></span><div class="acts"><a href="#plan">对照平面图</a></div></footer>
 <dialog id="story" aria-labelledby="storyTitle"><div class="line"><div><small id="storyGarden"></small><h2 id="storyTitle"></h2></div><button class="close" aria-label="关闭详细介绍">×</button></div><div id="storyBody"></div><button id="toRecord" hidden>查看考据与对照图</button></dialog><dialog id="catalog" aria-label="景名索引"><div class="line"><input id="query" type="search" placeholder="搜索景名、别名或园名" autocomplete="off" aria-label="搜索景名、别名或园名"><button class="close" aria-label="关闭搜索">×</button></div><div id="count"></div><div id="results"></div></dialog>
 <dialog id="sources"><div class="line"><h2>纸模考据</h2><button class="close" aria-label="关闭考据">×</button></div>
@@ -6051,7 +6047,7 @@ for(let b of data.build){if(!replacements.has(b[0])&&!redrawn10.has(b[0]))folded
 bake()
 await stage('铺设园墙、桥道与林木',86)
 facades();forest();bake()
-let viewX=1426,viewZ=1004,angle=.40,pitch=.745,zoom=1, viewW,viewH,baseZoom,vertical=1, active=0,region=0,withLabels=true,busy=false
+let viewX=1426,viewZ=1004,angle=.40,pitch=.745,zoom=1, viewW,viewH,baseZoom,vertical=1, active=0,region=0,busy=false
 const board=$('map')
 function size3(){
  viewW=board.clientWidth;viewH=board.clientHeight;phone=viewW<=760
@@ -6115,12 +6111,12 @@ const spots=$('spots'),current=$('current'),compass=$('compass'),tip=$('tip')
 const mainSites=[220,101,146,211,309,115,141,103,228,305,147,217,226,132,306,218,202,221,227,216,119,123,125,133,316,201,333,225,137,127,205,138,308,323,327,207,144,134,321,109,104,222,126,117,301,206]
 const lakes=new Map([[148,[1522,785,'福 海']],[149,[856,1056,'后 湖']],[150,[882,1283,'前 湖']],[334,[1911,1117,'后 湖']],[223,[2507,223,'方 河']]])
 const calm=matchMedia('(prefers-reduced-motion:reduce)')
-let tracking=false,panMode=false,targetMotion=0,userFrame=0,pointers=new Map(),placing=null,followFit=true,cleanRender=false
+let tracking=false,targetMotion=0,userFrame=0,pointers=new Map(),placing=null,followFit=true,cleanRender=false
 let atGate=false
 const gateAz=.10783
 function gatePose(){
- // Fit to 11 places on the 832 x 928 reference, from the palace gate to the north wall.
- return [[876.47,1308.14,viewH*2366.801/(928*1067.482)],.1032943,.383242]
+ // Frame the southern axis from the palace gate to the northern shore.
+ return [[879.21,1328.61,viewH*2366.801/(928*1067.482)],.1032943,.383242]
 }
 function entrance(animate=true){
  region=0;atGate=true;tracking=false;followFit=false;clear();updateTabs()
@@ -6140,7 +6136,6 @@ function annotate(){
  let meter=[1,2,5,10,20,50,100,200,500,1000].filter(v=>v*zoom/data.scale<(phone?87:115)).pop()||1
  $('ruler').firstElementChild.textContent='约 '+meter+' 米'
  $('ruler').lastElementChild.style.width=(meter*zoom/data.scale)+'px'
- if(!withLabels){spots.replaceChildren();return}
  let taken=[],all=[],thin=zoom<.53&&phone,mode=zoom<baseZoom*1.26&&!active&&!region&&!atGate
  function free(X,Y,w,h,margin=4){
   let x=X-w/2,y=Y-h/2,u=x+w,v=y+h;
@@ -6149,7 +6144,7 @@ function annotate(){
   taken.push([x-margin,y-margin,u+margin,v+margin]);return true
  }
  let top=board.getBoundingClientRect().top
- for(let e of [current,$('zoom'),tip,compass,$('ruler')]){
+ for(let e of [current,tip,compass,$('ruler')]){
   if(!e.offsetHeight||e.hidden)continue
   let b=e.getBoundingClientRect();taken.push([b.x-4,b.y-top-4,b.right+4,b.bottom-top+4])
  }
@@ -6230,7 +6225,7 @@ function choose(i=0,anim=true){
 function locate(id,anim=true){
  let e=byId.get(id);if(!e)return
  let [i,n,x,z]=e
- atGate=false;region=Math.floor(id/100);active=id;tracking=false;followFit=false;withLabels=true;$('toggle').setAttribute('aria-pressed','true')
+ atGate=false;region=Math.floor(id/100);active=id;tracking=false;followFit=false
  updateTabs();explainPlace(id)
  let span=i===147?100:i===230?920:i===148?680:i===149?352:i===334?515:i===223?302:i===150?203:i===220?186:[101,119,141,103,206,228,305].includes(id)?260:178
  let a=id===147?-.016:id===220?-1.24:id===115?-.55:id===230?.045:id===101?.27:.36,p=id===147?.44:id===220?.59:id===230?.94:.74
@@ -6289,7 +6284,7 @@ board.onpointerdown=e=>{
  if(walkingMode||pointers.size>=2)return
  stopMotion()
  let p=local(e),tag=e.target.closest('[data-k],[data-g]')
- asPan=e.button!==0||e.shiftKey||panMode
+ asPan=e.button!==0||e.shiftKey
  pointers.set(e.pointerId,p)
  placing=pointers.size===1?[...p,tag?.dataset.k,tag?.dataset.g]:null
  board.setPointerCapture(e.pointerId)
@@ -6343,17 +6338,11 @@ function release3(e){
 }
 board.onpointerup=board.onpointercancel=board.onlostpointercapture=release3
 board.ondblclick=e=>{if(!walkingMode&&!e.target.closest('[data-k],[data-g]'))zoomAt(2,...local(e))}
-$('pan').onclick=()=>{
- panMode=!panMode;$('pan').setAttribute('aria-pressed',panMode);$('pan').setAttribute('aria-label',panMode?'切换到旋转':'切换到平移')
- instruction()
-}
 function instruction(){
  const touch=navigator.maxTouchPoints>0
- $('instructions').textContent=touch?(panMode?'单指平移　·　双指缩放':'单指旋转　·　双指平移或缩放'):(panMode?'拖动平移　·　滚轮缩放':'拖动旋转　·　右键平移　·　滚轮缩放')
+ $('instructions').textContent=touch?'单指旋转　·　双指平移或缩放':'拖动旋转　·　右键平移　·　滚轮缩放'
 }
-$('plus').onclick=()=>zoomAt(1.45);$('minus').onclick=()=>zoomAt(1/1.45)
-$('toggle').onclick=()=>{withLabels=!withLabels;$('toggle').setAttribute('aria-pressed',withLabels);annotate()}
-$('reset').onclick=()=>choose();document.querySelector('.logo').onclick=()=>entrance()
+document.querySelector('.logo').onclick=()=>entrance()
 current.querySelector('button').onclick=()=>{clear();tracking=true;annotate()}
 compass.setAttribute('aria-label','正北朝上');compass.setAttribute('role','button');compass.setAttribute('tabindex',0)
 compass.onclick=()=>{tracking=true;moveTo(followFit?fit3(region,0,1.4):[viewX,viewZ,zoom],0,1.4)}
@@ -6466,11 +6455,23 @@ function walkGrid(a){
   }
   return [x,z]
  }
+ // Keep collision on the original grid. A small, continuous footprint blends
+ // changes in paving and stair landings without sampling through walls or water.
  function floorAt(x,z,h){
-  let X=x*q+W*.5-.5,Z=z*q+H*.5-.5,i=floor(X),j=floor(Z)
-  function sample(k){return wall[k]||abs(height[k]-h)>.44?h:height[k]}
-  const k=j*W+i
-  return mix(mix(sample(k),sample(k+1),X-i),mix(sample(k+W),sample(k+W+1),X-i),Z-j)
+  const X=x*q+W*.5-.5,Z=z*q+H*.5-.5,ix=round(X),iz=round(Z)
+  let sum=0,weight=0
+  for(let j=max(0,iz-4);j<=min(H-1,iz+4);j++){
+   const row=1-(j-Z)*(j-Z)/20.25
+   for(let i=max(0,ix-4);i<=min(W-1,ix+4);i++){
+    const k=j*W+i,a=row-(i-X)*(i-X)/20.25
+    if(a<=0||wall[k]||height[k]<0)continue
+    const d=abs(height[k]-h)
+    if(d>.53)continue
+    const w=a*a*a*clamp((.53-d)/.16,0,1)
+    sum+=height[k]*w;weight+=w
+   }
+  }
+  return weight?sum/weight:h
  }
  return {can,safe,index,W,H,q,wall,roof,openAir,height,floorAt}
 }
@@ -6670,6 +6671,8 @@ function dress(kind){
  costumeBtn.textContent=costume==='lady'?'换书生':'换仕女'
  try{localStorage.setItem('ymy.costume',costume)}catch{}
  travel.actor?.visitor.choose(costume)
+ // Static scenes stop drawing when idle. Schedule the new mesh even without movement.
+ if(walkingMode)travel.changed=true
 }
 costumeBtn.textContent=costume==='lady'?'换书生':'换仕女'
 costumeBtn.onclick=()=>dress(costume==='lady'?'scholar':'lady')
@@ -6728,15 +6731,25 @@ function steerStick(x,y,dt,rate){
  const next=rate+(target-rate)*(1-Math.exp(-dt*(target?13:22)))
  return [forward,next]
 }
+// Keep the visitor above the stick. Narrow phones need slightly more
+// vertical field of view to keep the sides of the main buildings in view.
+function walkLens(t){
+ const tall=clamp((.6-t.w/t.h)/.18,0,1)
+ const tower=t.area.key==='fang'||t.area.key==='sea'
+ t.defaultDist=t.portrait?(tower?12.6:11.8)+.5*tall:15
+ t.baseFov=t.portrait?(tower?57:49)+4*tall:t.w/t.h>1.93?44:47
+}
 function sizeWalk(){
  const t=travel
  t.w=board.clientWidth;t.h=board.clientHeight
- const portrait=t.w<=t.h
- if(portrait!==t.portrait){
-  releaseWalk();t.portrait=portrait;t.manual=0
-  if(portrait){t.dist=15;t.heading=t.yaw;t.tilt=.105}
+ const portrait=t.w<=t.h,rotated=portrait!==t.portrait
+ t.portrait=portrait;walkLens(t)
+ if(rotated){
+  releaseWalk();t.manual=0;t.heading=t.yaw
+  if(portrait)t.tilt=stopPitch(t.area,+stops.value,t.area.start[stops.value]?.[4]??.105)
  }
- t.cam.aspect=t.w/t.h;t.cam.fov=t.baseFov=t.w<t.h?64:t.w/t.h>1.93?44:47;t.cam.updateProjectionMatrix()
+ if(portrait||rotated)t.dist=t.defaultDist
+ t.cam.aspect=t.w/t.h;t.cam.fov=t.baseFov;t.cam.updateProjectionMatrix()
  renderer.setPixelRatio(min(devicePixelRatio,Math.min(1.75,sqrt(2200000/(t.w*t.h)))))
  renderer.setSize(t.w,t.h,false);t.changed=true
 }
@@ -6770,11 +6783,21 @@ function enterWalk(id,resume=false){
  if(resume&&t.resume?.id===id){
   const b=t.resume
   ;[t.x,t.z,t.ground,t.eye,t.yaw,t.tilt,t.dist,t.boom,t.actor.doll.rotation.y]=b.pose
-  t.heading=t.yaw;t.manual=0;if(t.portrait)t.dist=15;stops.value=b.stop
+  t.heading=t.yaw;t.manual=0;if(t.portrait)t.dist=t.defaultDist;stops.value=b.stop
   animateJets(performance.now());drawWalk(1)
  }else walkTo(area.arrivals?.[id]||0)
  t.resume=null
  t.then=t.lastWater=performance.now();t.loop=requestAnimationFrame(walkLoop)
+}
+// The view from the first stop needs room for the higher roofs at
+// Fanghu and Haiyue. For the low courtyards and fields, show more of the path.
+const portraitPitch={
+ gate:[.138],euro:[.084,.12,.025,.082,-.055,.17,-.06],nine:[.087],swastika:[.24],
+ temple:[.105,null,null,.008],west:[.069,.098,.048,.079,.16,null,.56],
+ fang:[-.065],sea:[-.03],ru:[.178],rice:[.211],autumn:[.174],phoenix:[.212]
+}
+function stopPitch(area,i,tilt){
+ return portraitPitch[area.key]?.[i]??clamp(.084+tilt*.64,.028,.235)
 }
 function walkTo(i){
  let t=travel,ar=t.area,grid=t.grid,[name,x,z,yaw=0,tilt=.105]=ar.start[i]
@@ -6782,8 +6805,16 @@ function walkTo(i){
  if(ar.key==='gate')t.id=i>=4?101:147
  if(ar.key==='euro')t.id=i===5?227:i===4?221:226
  releaseWalk();stops.value=i
+ // Stand clear of the hedge at the western water tower and the edge
+ // of the raised gallery at Hanqiuguan in the narrower portrait view.
+ if(t.portrait){
+  if(ar.key==='euro'&&i===2){x=-21.287;z=18.882;yaw=.672}
+  if(ar.key==='autumn'&&i===2)x=-11.309
+  tilt=stopPitch(ar,i,tilt)
+ }
  ;[t.x,t.z]=grid.safe(x,z)
- t.ground=t.eye=grid.height[grid.index(t.x,t.z)];t.yaw=t.heading=yaw;t.tilt=tilt;t.manual=0;t.dist=t.boom=15
+ t.ground=t.eye=grid.height[grid.index(t.x,t.z)];t.yaw=t.heading=yaw;t.manual=0;t.dist=t.boom=t.defaultDist
+ t.tilt=tilt
  t.turn=0;t.step=0;t.actor.doll.rotation.y=yaw-ar.a+π
  animateJets(performance.now());drawWalk(1)
 }
@@ -6836,9 +6867,9 @@ function drawWalk(dt){
  const {doll,shade}=t.actor
  // A smoothed visual height follows the continuous slope under the treads.
  const desired=g.floorAt(t.x,t.z,t.ground)
- t.eye=mix(t.eye,desired,1-Math.exp(-dt*19))
+ t.eye=desired
  t.actor.visitor.pose(performance.now()*.001,t.step/τ,t.moving&&hypot(t.vx,t.vz)>.01?.94:0,clamp(-t.turn*.127,-.32,.32),0,.7,.13)
- doll.position.set(x,desired+.014,z);shade.position.set(x-.13,max(t.ground+.036,.141),z-.04)
+ doll.position.set(x,desired+.014,z);shade.position.set(x-.13,max(desired+.036,.141),z-.04)
  const insideRoof=g.roof[g.index(t.x,t.z)]
  let slope=Math.tan(t.tilt+.192),limit=t.dist,ceil=Infinity,lastPassage=-1
  for(let i=0;i<t.dist+.05;i+=.116){
@@ -6856,30 +6887,42 @@ function drawWalk(dt){
  limit=turnClearance(t,limit)
  t.boom=t.boom>limit?limit:min(limit,t.boom+dt*(1.24*t.dist))
  let r=t.boom,v=max(2.25+2.79*clamp(1-r/5.1,0,1),.52+r*slope)
- let offset=t.w<t.h?.245:.201
+ let offset=.201,view=t.baseFov,bias=0
  if(ar.key==='gate'){
   const f=approachFraming(t,r)
-  const target=mix(t.baseFov,f.view+max(0,t.baseFov-44)+(t.w<t.h?8:0),f.strength)
-  if(abs(t.cam.fov-target)>.009){t.cam.fov=target;t.cam.updateProjectionMatrix()}
-  v=mix(v,max(2.15,f.rise+12*(t.tilt-.098)),f.strength)
-  offset=mix(offset,t.w<t.h?.184:f.bias,f.strength)
+  view=mix(t.baseFov,t.portrait?t.baseFov-1:f.view+max(0,t.baseFov-44),f.strength)
+  v=mix(v,max(2.15,f.rise+12*(t.tilt-.098)+(t.portrait?.43:0)),f.strength)
+  offset=mix(offset,f.bias,f.strength)
+  bias=.03*f.strength
  }
  if(ceil<3.49&&r>7&&lastPassage<0)r=7
+ // Widen the view gently if a wall or covered walkway forces the camera
+ // forward. Keep the feet near 79% of the screen, above the joystick.
+ if(t.portrait){
+  const close=clamp((10-r)/6,0,1)
+  view=mix(view,69,close*close*(3-2*close))
+ }
+ const reframing=abs(t.cam.fov-view)>.01
+ if(reframing){
+  const alpha=t.portrait&&dt<.8?1-Math.exp(-dt*9):1
+  t.cam.fov=mix(t.cam.fov,view,alpha);t.cam.updateProjectionMatrix()
+ }
+ if(t.portrait)offset=Math.atan(.58*Math.tan(t.cam.fov*π/360))-.041-bias
  // Start easing under an open gateway before the camera reaches its beam.
  if(lastPassage>=0)ceil+=max(0,r-lastPassage-3)*.21
  if(ceil<Infinity)v=min(v,max(1.95,ceil))
- if(!Number.isFinite(t.lift)||dt>=.8)t.lift=v
- // The lintel can leave the sight line in one frame while the visitor is still climbing.
- // Recover the long view gradually, keeping immediate clearance under a beam.
- const change=(v-t.lift)*(1-Math.exp(-dt*7.6))
+ // Dampen the change in lift speed when a lintel enters or leaves the view.
+ if(!Number.isFinite(t.lift)||dt>=.8){t.lift=v;t.liftSpeed=0}
  const liftRate=r>6&&slope<.59?3.55:10.5
- t.lift+=min(change,dt*liftRate)
- let settling=abs(t.lift-v)>.006
+ const speed=clamp((v-t.lift)*7.6,-10.5,liftRate)
+ t.liftSpeed=mix(t.liftSpeed,speed,1-Math.exp(-dt*23))
+ t.lift+=t.liftSpeed*dt
+ const settling=abs(t.lift-v)>.006||abs(t.liftSpeed)>.035
  v=t.lift
  let tilt=atan2(v-.55,r)-min(offset,.055*r)
  t.cam.position.set(x+r*sin(a),t.eye+v,z+r*cos(a));t.cam.rotation.set(-tilt,a,0,'YXZ')
- t.changed=settling||abs(t.boom-limit)>.01||abs(t.eye-desired)>.005
- uniforms.actorPos.value.set(x,t.ground+1,z)
+ t.changed=reframing||settling||abs(t.boom-limit)>.01
+ uniforms.actorPos.value.set(x,desired+1,z)
  if(t.hills)t.hills.visible=false
  lightStudy(x,z)
  t.hills.position.copy(t.cam.position)
@@ -6921,7 +6964,7 @@ function walkLoop(time){
   let x=t.x,z=t.z,prior=t.yaw
   if(dx||dz)advance(dx,dz)
   let l=hypot(t.x-x,t.z-z)
-  t.step=(t.step+min(l*5.2/walkScale,dt*(l/dt>walkPace+.1*walkScale?19.3:16.4)))%τ;t.vx=(t.x-x)/dt;t.vz=(t.z-z)/dt;t.turn=0
+  t.step=(t.step+min(l*5.2/walkScale,dt*(l/dt>walkPace+.1*walkScale?19.3:16.4)))%τ;t.vx=(t.x-x)/dt;t.vz=(t.z-z)/dt;t.turn=assisted?t.steer:0
   if(l>.0001){
    if(!assisted)t.actor.doll.rotation.y=atan2(t.x-x,t.z-z)-t.area.a
    if(time>t.manual&&!t.fingers.size){
@@ -6929,9 +6972,13 @@ function walkLoop(time){
     let delta=atan2(x-t.x,z-t.z)-t.yaw
     t.yaw+=clamp(atan2(sin(delta),cos(delta))*(1-Math.exp(-dt*2.7)),-dt*1.97,dt*1.97)
     t.turn=(t.yaw-prior)/dt
-    }else t.turn=t.steer
-    let rise=abs(t.ground-t.eye)>.083
-    t.tilt=mix(t.tilt,rise?.24:t.ground>1.66?.156:.091,1-Math.exp(-dt*2.25))
+    }
+    // Follow the grade, independent of frame rate and the height of individual risers.
+    const u=(t.x-x)*.3/l,v=(t.z-z)*.3/l
+    const rise=abs(t.grid.floorAt(t.x+u,t.z+v,t.ground)-t.grid.floorAt(t.x-u,t.z-v,t.ground))
+    const slope=clamp((rise-.035)/.17,0,1)
+    const level=mix(t.portrait?.129:.091,.156,clamp((t.eye-1.35)/.62,0,1))
+    t.tilt=mix(t.tilt,mix(level,.24,slope*slope*(3-2*slope)),1-Math.exp(-dt*2.25))
    }
   }
   for(let [m,s] of t.actor.limbs)m.rotation.x=l?s*.398*sin(t.step):0
@@ -7142,7 +7189,8 @@ function openVisit(hash=location.hash){
  }
  if(walkingMode)returnMap(id);else locate(id,false)
 }
-if(location.hash)openVisit();else enterWalk(147)
+// resize3(true) has already framed the main gate. Only explicit routes override it.
+if(location.hash)openVisit()
 addEventListener('hashchange',()=>openVisit())
 const planControl=document.querySelector('footer .acts a')
 asAction(planControl);planControl.onclick=()=>openVisit('#plan')

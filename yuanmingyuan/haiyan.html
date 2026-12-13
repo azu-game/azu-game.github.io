@@ -78334,7 +78334,9 @@ function dress(kind){
  costume=kind==='scholar'?'scholar':'lady'
  costumeBtn.textContent=costume==='lady'?'换书生':'换仕女'
  try{localStorage.setItem('ymy.costume',costume)}catch{}
- visitor.choose(costume);if(parent!==window)parent.postMessage({ymyRole:costume},location.origin)
+ visitor.choose(costume)
+ if(play)renderWalk()
+ if(parent!==window)parent.postMessage({ymyRole:costume},location.origin)
 }
 costumeBtn.textContent=costume==='lady'?'换书生':'换仕女'
 costumeBtn.onclick=()=>dress(costume==='lady'?'scholar':'lady')
@@ -78369,7 +78371,7 @@ if(a<(z< -2.7&&z> -9.95?3.99:5.18)&&z<=.5&&z> -14.98||a<7.14&&z<=-14.48&&z> -18.
 for(let [u,v,h] of trees)if((x-u)**2+(z-v)**2<(.17*h+.14)**2)return null;
 return 0}
 function move(dx,dz){let h=surface(px+dx,pz+dz);if(h==null||Math.abs(h-py)>.19)return false;px+=dx;pz+=dz;py=h;return true}
-let manualUntil=0,heading=0,walking=false,lensLift=null,lensFloor=null,boom=1,lastTime=0;
+let manualUntil=0,heading=0,walking=false,lensLift=null,liftTarget=0,boom=1,lastTime=0,settling=false;
 const deltaAng=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 function touchLook(){manualUntil=performance.now()+1650;heading=look}
 function highAt(x,z){
@@ -78388,49 +78390,79 @@ function highAt(x,z){
  for(let [u,v,k] of trees)if((x-u)**2+(z-v)**2<(.246*k)**2)return 1.1*k;
  return 0
 }
-// Keep the tread heights for collision and foot contact, but move the lens along the incline.
-function cameraFloor(){
+// The collision solver still uses each tread. Fit a ramp through the tread
+// centres and round its ends so the body and camera share a smooth path.
+function roundedRise(run,length,height){
+ const w=.22
+ const corner=x=>x<=-w?0:x>=w?x:(x+w)*(x+w)/(4*w)
+ return height*(corner(run)-corner(run-length))/length
+}
+function walkHeight(){
  const a=Math.abs(px)
- if(pz>5.95&&a>=2.3&&a<=9.3&&Math.abs(pz-7.38-1.85*((a-2.3)/7)**2)<.95)
-  return 3.2*(9.3-a)/7
- if(a>=1.08&&a<=5.49&&pz< -15.3&&pz> -17.78){
-  const t=clamp((a-1.08)/4.4,0,1)
-  return pz< -16.55?2.59*t:5.13-2.54*t
+ if(pz>5.95&&a>=2.3&&a<9.75&&Math.abs(pz-7.38-1.85*((a-2.3)/7)**2)<1.06)
+  return roundedRise(9.3-a+.15,7.07,3.2)
+ if(pz> -17.78&&pz< -15.3&&a<6.61){
+  const lower=roundedRise(a-1.0825+.185,4.45,2.59)
+  const upper=2.59+roundedRise(5.4825-a+.13,4.37,2.54)
+  const turn=a<5.48?Number(pz>=-16.5):clamp((pz+16.78)/.44,0,1)
+  return lower+(upper-lower)*turn*turn*(3-2*turn)
  }
  return py
 }
+// Match the framing of the main walking routes at Haiyantang's scale.
+const tallScreen=a=>clamp((.6-a)/.18,0,1)
+const followDistance=()=>vw()<=vh()?5.55+.35*tallScreen(vw()/vh()):8
 function renderWalk(sample=performance.now()){
- const floorY=cameraFloor();
+ const floorY=walkHeight();
  const region=pz< -14.5?'东庭':pz<0?'蓄水楼外':py>=3?'西楼平台':'西庭';
  const where=region+' · '+(performance.now()<manualUntil?'手动环顾':'自动跟随')
  if($('where').textContent!==where)$('where').textContent=where
- let a=vw()/vh(),f=a<1?65:44;if(pc.aspect!==a||pc.fov!==f){pc.aspect=a;pc.fov=f;pc.updateProjectionMatrix()}
- visitor.pose(sample*.001,stride/(Math.PI*2),walking&&footMotion?.94:0,0,0,.7,.125);doll.visible=true;doll.position.set(px,py+.006,pz);
+ const a=vw()/vh(),f=a<=1?49+4*tallScreen(a):44
+ if(pc.aspect!==a||pc.fov!==f){pc.aspect=a;pc.fov=f;pc.updateProjectionMatrix()}
+ visitor.pose(sample*.001,stride/(Math.PI*2),walking&&footMotion?.94:0,0,0,.7,.125);doll.visible=true;doll.position.set(px,floorY+.006,pz);
+ patch.position.y=py-floorY+.013
  let dt=clamp((sample-lastTime)/1000,0,.108);lastTime=sample;
- let dx=Math.sin(look),dz=Math.cos(look),angle=Math.atan(.513*Math.tan(pc.fov*Math.PI/360)),base=clamp(tilt+angle,.135,1.23),limit=dist;
- // Sweep the boom from the shoulders. Shorten it near walls and raise it above low obstacles.
- let desiredSlope=Math.tan(base);
- for(let i=.16;i<=dist+.08;i+=.09){
-  let h=highAt(px+dx*i,pz+dz*i)-floorY;
-  if(h<=.35||i<.79&&h<1.08)continue;
-  if(h>2.8||((h-.32)/i>1.55&&h>1.5)){limit=Math.max(.22,i-.18);break}
-  desiredSlope=Math.max(desiredSlope,Math.min(1.32,(h-.54)/i))
+ const dx=Math.sin(look),dz=Math.cos(look),angle=Math.atan(.513*Math.tan(f*Math.PI/360))
+ const base=clamp(tilt+angle,.135,1.23)
+ // A distant flight of stairs can be below the sight line even if its
+ // landing is high. Only shorten the view for solid walls or steep obstructions.
+ let desiredSlope=Math.tan(base)
+ function sweep(x,z,reach,preview){
+  for(let i=.16;i<=reach+.08;i+=preview ? .15 : .09){
+   const top=highAt(px+x*i,pz+z*i),h=top-floorY
+   if(h<=.35||i<.79&&h<1.08)continue
+   if(top>7||h>1.5&&(h-.32)/i>1.55)return Math.max(.22,i-.18)
+   if(!preview)desiredSlope=Math.max(desiredSlope,Math.min(1.32,(h-.54)/i))
+  }
+  return reach
  }
- let ratio=limit/dist;boom=ratio<boom?ratio:Math.min(ratio,boom+dt*1.24);
- let r=dist*boom;
- let height=Math.max(1.02,r*desiredSlope+.32);
- if(r<1.98)height=Math.max(height,2.03+(1.98-r)*.36);
- if(r<.91){r=Math.max(.13,r);height=Math.max(height,2.74)}
- // Filter the follow height separately from step collision and from the camera boom.
- const ease=1-Math.exp(-dt*12)
- if(lensLift===null){lensLift=height;lensFloor=floorY}
- else{
-  lensLift+=(height-lensLift)*(r<1.98?Math.max(ease,1-Math.exp(-dt*22)):ease)
-  lensFloor+=(floorY-lensFloor)*(1-Math.exp(-dt*19))
+ const clearance=sweep(dx,dz,dist,false)
+ let limit=clearance
+ // Look ahead around a turn so the return flight and railings come into
+ // view gradually. The actual sight line is still a hard safety limit.
+ if(Math.abs(steering)>.05){
+  for(let i=1;i<=12;i++){
+   const time=i*.05,ahead=look+steering*time,margin=Math.max(0,time-.12)*15
+   if(limit<=margin+.22)break
+   limit=Math.min(limit,sweep(Math.sin(ahead),Math.cos(ahead),limit-margin,true)+margin)
+  }
  }
+ const follow=1-Math.exp(-dt*(limit<boom*dist?14:6))
+ const change=Math.min(9*dt,(limit-boom*dist)*follow)
+ const r=lensLift===null?clearance:Math.min(clearance,boom*dist+change)
+ boom=r/dist
+ let height=Math.max(1.02,r*desiredSlope+.32,2.74-.36*r)
+ // Filter only the boom lift. Delaying the floor separately makes the avatar bounce.
+ if(lensLift===null)liftTarget=lensLift=height
+ liftTarget+=(height-liftTarget)*(1-Math.exp(-dt*22))
+ lensLift+=(liftTarget-lensLift)*(1-Math.exp(-dt*18))
+ settling=Math.abs(height-lensLift)>.004||Math.abs(limit-r)>.004
  height=lensLift
- pc.position.set(px+dx*r,lensFloor+height,pz+dz*r);
- pc.rotation.set(-Math.atan2(height-.395,r)+Math.min(angle*.67,r*.19),look,0,'YXZ');
+ pc.position.set(px+dx*r,floorY+height,pz+dz*r);
+ // Keep the feet framed while the camera clears a nearby railing.
+ const framing=a<=1?Math.atan(.58*Math.tan(f*Math.PI/360)):
+  angle*.67+Math.atan2(height,dist)-Math.atan2(height-.395,dist)
+ pc.rotation.set(-Math.atan2(height,r)+framing,look,0,'YXZ');
  distant.position.copy(pc.position);R.render(S,pc)
 }
 
@@ -78483,7 +78515,7 @@ function step(t){
   redraw=true
  }else if(walking){for(let [m] of limbs)m.rotation.x=0;walking=false;redraw=true}
  if(!document.hidden&&t-lastJet>75){lastJet=t;if(flow!==13)droplets(t);redraw=true}
- if(redraw)renderWalk(t);loop=requestAnimationFrame(step)
+ if(redraw||settling)renderWalk(t);loop=requestAnimationFrame(step)
 }
 function overviewWater(t){
  if(!play&&!document.hidden&&t-lastJet>96&&!$('atlas').open){
@@ -78493,7 +78525,9 @@ function overviewWater(t){
 }
 function jump(id){then=lastTime=performance.now();padReset();lensLift=null;boom=1;walking=false;manualUntil=0;for(let [m] of limbs)m.rotation.x=0;keys.clear();stickX=stickZ=0;
 [px,pz,look,tilt,dist]=({southern:[11.35,-4,Math.PI/2,-.08,3.85],start:[0,21.4,0,-.085,4.65],stairs:[-10.6,9.35,-1.32,-.10,4.45],porch:[0,7.4,Math.PI,.46,2.5],tank:[-11.35,-4,-Math.PI/2,-.08,3.85],rear:[0,-24.55,Math.PI,-.118,5.8],turn:[0,-17.28,-Math.PI/2,-.32,2.3],upper:[0,-15.79,-1.622,.368,2.2],pool:[-3.24,15.93,-.34,-.14,2.92]})[id];
-heading=look;steering=0;dist=8;py=surface(px,pz)??0;doll.rotation.y=look+Math.PI;$('status').textContent='游园模式　·　西楼面宽约 30 个身高';draw()}
+heading=look;steering=0;dist=followDistance()
+if(vw()<=vh())tilt=clamp(.075+tilt*.66,.015,.34)
+py=surface(px,pz)??0;doll.rotation.y=look+Math.PI;$('status').textContent='游园模式　·　西楼面宽约 30 个身高';draw()}
 function enterWalk(){if(play)return;cancelAnimationFrame(frame);for(let g of groups){g.rotation.x=0;g.visible=true}mode(false);play=true;horizon.visible=true;document.body.classList.add('playing');$('go').textContent='建筑总览';S.background=sky;S.fog=new T.Fog(0xeeeae0,30,58);doll.traverse(o=>o.castShadow=false);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;then=performance.now();jump('start');loop=requestAnimationFrame(step)}
 function exitWalk(){padReset();horizon.visible=false;play=false;cancelAnimationFrame(loop);keys.clear();doll.visible=false;R.shadowMap.autoUpdate=true;S.background=new T.Color(0xf4e9d4);S.fog=null;document.body.classList.remove('playing');$('go').textContent='小人漫游'}
 onkeydown=e=>{if(!play||e.target.tagName==='SELECT'||document.querySelector('dialog[open]'))return;if(e.code.startsWith('Arrow'))e.preventDefault();keys.add(e.code)};onkeyup=e=>keys.delete(e.code);function pauseStep(){
@@ -78503,7 +78537,7 @@ onkeydown=e=>{if(!play||e.target.tagName==='SELECT'||document.querySelector('dia
  then=lastTime=performance.now()
 }
 onblur=pauseStep;document.addEventListener('visibilitychange',pauseStep);
-$('follow').onclick=()=>{manualUntil=0;look=doll.rotation.y-Math.PI;heading=look;tilt=py>.05?.4:.075;dist=8;boom=1;lensLift=null;draw()};
+$('follow').onclick=()=>{manualUntil=0;look=doll.rotation.y-Math.PI;heading=look;tilt=py>.05?.4:.075;dist=followDistance();boom=1;lensLift=null;draw()};
 let pad=$('pad'),padFinger=null
 function padReset(){steering=0;padFinger=null;stickX=stickZ=0;$('nub').style.transform=''}
 pad.onpointerdown=e=>{if(padFinger!==null)return;e.preventDefault();padFinger=e.pointerId;pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
@@ -78651,7 +78685,7 @@ function choose(i,smooth=true){
 function begin(){
  if(play)return;
  cancelAnimationFrame(motion);let pos=visited?[px,py,pz,look,tilt,dist,doll.rotation.y]:null;enterWalk();orient();
- if(selected>=0)jump(places[selected][3]);else if(pos){[px,py,pz,look,tilt,dist,doll.rotation.y]=pos;dist=8;heading=look;boom=1;lensLift=null;draw()}
+ if(selected>=0)jump(places[selected][3]);else if(pos){[px,py,pz,look,tilt,dist,doll.rotation.y]=pos;dist=followDistance();heading=look;boom=1;lensLift=null;draw()}
  visited=true
 }
 function toGarden(id){
@@ -78684,7 +78718,7 @@ for(const type of ['pointerdown','pointermove','wheel'])el.addEventListener(type
 },{capture:true,passive:false})
 const initWheel=el.onwheel;el.onwheel=e=>{cancelAnimationFrame(motion);initWheel(e)};
 el.addEventListener('pointerdown',()=>cancelAnimationFrame(motion));
-onresize=()=>{layout();if(play&&vw()<=vh()){heading=look;dist=8;manualUntil=0;tilt=py>.05?.24:.075}padReset();drag=null;fingers.clear();pinch=null;fit();orient();if(!play&&active==='reset')choose(selected,false)};
+onresize=()=>{layout();if(play&&(vw()<=vh()||pc.aspect<=1)){heading=look;dist=followDistance();manualUntil=0}padReset();drag=null;fingers.clear();pinch=null;fit();orient();if(!play&&active==='reset')choose(selected,false)};
 $('infoView').onclick=()=>{
  keys.clear();document.querySelector('aside').hidden=true;
  const dialog=$('compareZoom');

@@ -19,9 +19,7 @@ footer{bottom:0;height:var(--bottom);border-top:1px solid var(--line);color:#546
 #spots text{font-family:var(--song);font-weight:700;text-anchor:middle;fill:#1f3733;stroke:var(--bg);stroke-width:4px;paint-order:stroke;stroke-linejoin:round;cursor:pointer;pointer-events:all}
 #spots text:hover,#spots text.chosen{fill:var(--red);stroke:#fffaf1}#spots text.water{fill:#1b6468;stroke:#a6d2d2;stroke-width:2px}
 #spots .gname{fill:#27483e;letter-spacing:3px}#spots .selected text{stroke:none;fill:white}
-#zoom{position:fixed;bottom:calc(var(--bottom) + 21px);right:24px;display:flex;flex-direction:column;gap:0;align-items:center;border:1px solid var(--line);border-radius:6px;background:#fffef8f2;box-shadow:0 3px 14px #3a301410;overflow:hidden}
-#zoom button{font:400 24px system-ui;width:44px;height:44px}#zoom button+button{border-top:1px solid var(--line)}#zoom #toggle{font:700 17px var(--song)}
-#toggle[aria-pressed="false"]{color:#9b9b90;text-decoration:line-through}#compass{position:fixed;top:calc(var(--top) + 27px);right:26px;pointer-events:none}
+#compass{position:fixed;top:calc(var(--top) + 27px);right:26px;pointer-events:none}
 #ruler{position:fixed;bottom:calc(var(--bottom) + 27px);left:28px;color:var(--ink);pointer-events:none;text-align:center;font:12px system-ui;text-shadow:0 1px var(--bg),1px 0 var(--bg),0 -1px var(--bg),-1px 0 var(--bg)}
 #ruler div{height:6px;background:linear-gradient(90deg,var(--ink) 25%,var(--bg) 25% 50%,var(--ink) 50% 75%,var(--bg) 75%);border:1px solid var(--ink);box-shadow:0 0 0 1px var(--bg);margin-top:5px}
 #tip{position:fixed;left:28px;bottom:calc(var(--bottom) + 78px);line-height:1.8;color:var(--mute);font-size:13px;pointer-events:none;background:#faf8f1e8}
@@ -45,12 +43,12 @@ dialog p{line-height:1.85;color:#42534d}dialog ul{line-height:2;padding-left:1.2
  header{padding:0 14px 47px}h1{font-size:21px}.logo{gap:8px}.logo svg{width:26px}
  nav{height:46px;bottom:0;left:0;right:0;transform:none;justify-content:space-around;border-top:1px solid #efecdf;gap:0}nav button{font-size:14px;padding:0 8px}
  .tools{font-size:13px;gap:12px}#search{border:none;padding:5px 0;background:none;gap:5px}#search svg{width:17px}#compass{width:31px;top:calc(var(--top) + 14px);right:14px}
- #tip{bottom:calc(var(--bottom) + 65px)}#ruler{bottom:calc(var(--bottom) + 18px);left:17px}#zoom{bottom:calc(var(--bottom) + 13px);right:13px}
- #zoom button{height:39px;width:39px}#current{left:12px;top:calc(var(--top) + 12px);gap:2px;padding:10px 36px 10px 12px;min-width:145px}
+ #tip{bottom:calc(var(--bottom) + 65px)}#ruler{bottom:calc(var(--bottom) + 18px);left:17px}
+ #current{left:12px;top:calc(var(--top) + 12px);gap:2px;padding:10px 36px 10px 12px;min-width:145px}
  #current h2{font-size:19px}#current button{top:6px;right:9px}#current small{font-size:11px}
  .note{display:none}footer{padding:0 12px env(safe-area-inset-bottom)}.legend{width:100%;justify-content:space-between;font-size:11px;gap:2px}.legend i{width:12px;height:8px;margin-right:4px}
 }
-@media(max-height:575px){:root{--top:49px;--bottom:0px}header{padding:0 12px}footer,#tip,.logo span,#search span{display:none}nav{position:static;transform:none;border:0;gap:1px;height:100%}nav button{font-size:13px;padding:0 7px}#compass{display:none}#zoom{right:8px;bottom:12px}#zoom button{height:32px;width:32px}#ruler{bottom:12px}#current{top:58px;left:8px}#current h2{font-size:16px}}
+@media(max-height:575px){:root{--top:49px;--bottom:0px}header{padding:0 12px}footer,#tip,.logo span,#search span{display:none}nav{position:static;transform:none;border:0;gap:1px;height:100%}nav button{font-size:13px;padding:0 7px}#compass{display:none}#ruler{bottom:12px}#current{top:58px;left:8px}#current h2{font-size:16px}}
 #spots g.visit rect,#spots g.visit:hover rect{fill:#a03c24;stroke:#ffdf9f;stroke-width:1.1}
 #spots g.visit text,#spots g.visit:hover text{fill:#fff7df;stroke:none}
 #spots g.visit:hover rect{fill:#782715}
@@ -2668,7 +2666,6 @@ dialog p{line-height:1.85;color:#42534d}dialog ul{line-height:2;padding-left:1.2
 <div id="current" hidden aria-live="polite"><button aria-label="取消选中">×</button><small></small><h2></h2><p id="abstract"></p><div class="reading"><button id="readPlace" aria-haspopup="dialog">详细介绍</button><a hidden>进入漫游 ↗</a></div></div>
 <svg id="compass" width="40" height="67" viewBox="0 0 40 67" aria-label="上北下南"><text x="20" y="13" fill="#204639" font-size="14" text-anchor="middle">北</text><circle cx="20" cy="42" r="17.2" stroke="#a3ad9e" fill="#faf8f1"/><path d="M20 19L29 52L20 46L11 52Z" fill="#315748"/><path d="M20 19V46L11 52Z" fill="#ad4930"/></svg>
 <div id="ruler"><span></span><div></div></div>
-<div id="zoom"><button id="plus" aria-label="放大" title="放大">+</button><button id="minus" aria-label="缩小" title="缩小">−</button><button id="toggle" aria-pressed="true" aria-label="显隐景名" title="显隐景名">名</button><button id="reset" aria-label="回到总图" title="回到总图"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
 <footer><div class="legend"><span><i style="--c:#af5539"></i>建筑</span><span><i style="--c:#92c9ca"></i>河湖</span><span><i style="--c:#a6c39b"></i>山丘</span><span><i style="--c:repeating-linear-gradient(120deg,#e4e4b8 0px 3px,#bab677 3px 4px)"></i>稻田</span><span><i style="--c:#ddac69"></i>桥道</span><span><i style="--c:#514c37"></i>园墙</span></div><span class="note">102 个景区　·　15 个补充定位点　｜　比例尺为估算值</span></footer>
 <dialog id="story" aria-labelledby="storyTitle"><div class="line"><div><small id="storyGarden"></small><h2 id="storyTitle"></h2></div><button class="close" aria-label="关闭详细介绍">×</button></div><div id="storyBody"></div><button id="toRecord" hidden>查看考据与对照图</button></dialog><dialog id="catalog" aria-label="景名索引"><div class="line"><input id="query" type="search" placeholder="搜索景名、别名或园名" autocomplete="off" aria-label="搜索景名、别名或园名"><button class="close" aria-label="关闭搜索">×</button></div><div id="count"></div><div id="results"></div></dialog>
 <dialog id="sources"><div class="line"><h2>总图考据</h2><button class="close" aria-label="关闭考据">×</button></div>
@@ -2690,7 +2687,7 @@ const major=[220,101,115,146,211,309,141,333,147,103,305,228,216,321,119,133,323
 const water={148:[1518,792,'福 海'],149:[848,1050,'后 湖'],150:[883,1265,'前 湖'],334:[1900,1116,'后 湖'],223:[2488,227,'方 河']}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
-let w,h,small,region=0,sel=0,cx,cy,s,base,maxZoom,visible=true,tracking=false,handle=0,tick=0
+let w,h,small,region=0,sel=0,cx,cy,s,base,maxZoom,tracking=false,handle=0,tick=0
 const xy=(x,y)=>[(x-cx)*s+w/2,(y-cy)*s+h/2]
 const plan=(x,y)=>[cx+(x-w/2)/s,cy+(y-h/2)/s]
 function frame(i){
@@ -2739,10 +2736,9 @@ function draw(){
  updateLabels()
 }
 function updateLabels(){
- if(!visible){spots.replaceChildren();return}
  const tags=[],boxes=[],wide=w>1100,compact=small&&s<.27,ox=board.getBoundingClientRect().top
  function occupied(el){if(el.hidden||!el.offsetHeight)return;const r=el.getBoundingClientRect();boxes.push([r.x-3,r.y-ox-4,r.right+3,r.bottom-ox+4])}
- for(let el of [$('zoom'),$('compass'),$('ruler'),$('tip'),current])occupied(el)
+ for(let el of [$('compass'),$('ruler'),$('tip'),current])occupied(el)
  const fits=(x,y,a,b)=>{
   let left=x-a/2,right=x+a/2,top=y-b/2,bt=y+b/2
   if(left<2||top<2||right>w-2||bt>h-2)return false
@@ -2810,7 +2806,7 @@ function aim(i){
 }
 function locate(i,animate=true){
  let p=byId.get(i);if(!p)return
- const [id,name,x,y]=p;region=Math.floor(id/100);sel=id;visible=true;$('toggle').setAttribute('aria-pressed','true')
+ const [id,name,x,y]=p;region=Math.floor(id/100);sel=id
  explainPlace(id)
  updateTabs();tracking=false;go(x,y,aim(i),animate)
 }
@@ -2819,9 +2815,7 @@ function scaleAt(a,x=w/2,y=h/2){
  cx=px-(x-w/2)/s;cy=py-(y-h/2)/s;tracking=true;bound();request()
 }
 tabs.forEach((el,i)=>el.onclick=()=>full(i))
-document.querySelector('.logo').onclick=$('reset').onclick=()=>full()
-$('plus').onclick=()=>scaleAt(1.52);$('minus').onclick=()=>scaleAt(1/1.52)
-$('toggle').onclick=()=>{visible=!visible;$('toggle').setAttribute('aria-pressed',visible);request()}
+document.querySelector('.logo').onclick=()=>full()
 current.querySelector('button').onclick=()=>{clearSelection();tracking=true;request()}
 board.onwheel=e=>{e.preventDefault();const b=board.getBoundingClientRect();scaleAt(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?20:1),-220,220)*(e.ctrlKey?.012:.0026)),e.clientX-b.left,e.clientY-b.top)}
 const fingers=new Map()
