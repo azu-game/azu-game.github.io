@@ -31,7 +31,7 @@
 
 | 模式 | 手机（竖屏优先） | 电脑 |
 | --- | --- | --- |
-| 漫游 | 右下摇杆行走，拖动画面环顾 | WASD 或方向键行走，鼠标拖动环顾 |
+| 漫游 | 右下摇杆前推行走、后拉倒退、左右转向，镜头自动跟随 | WASD 或方向键行走，鼠标拖动环顾 |
 | 总图 | 单指旋转，双指平移或缩放 | 拖动旋转，右键拖动平移，滚轮缩放 |
 
 竖屏漫游时，点「看地图」回到当前位置的总图，点「选景点」打开列表。点景点名称可直接进入，点定位图标可在图上查看。左下角可切换附近落点，海晏堂还可以选择喷水时辰。
@@ -52,7 +52,7 @@ I used **Astra 6.3** to build a walkable, 3D papercraft interpretation of Yuanmi
 
 [Start at the main gate](https://azu-game.github.io/yuanmingyuan/) or [visit the zodiac fountains](https://azu-game.github.io/yuanmingyuan/#walk-220). Explore **13 walking routes** across three gardens as a lady carrying a round fan or a scholar with a folding fan. The interface is in Chinese.
 
-- **On mobile**, hold your phone upright. Move with the bottom-right joystick and drag the scene to look around.
+- **On mobile**, hold your phone upright. Use the bottom-right joystick to walk forward, back up or turn. The camera follows automatically.
 - **On desktop**, move with WASD or the arrow keys and drag to look around.
 - **看地图** returns to the map. **选景点** opens the destination list. Select a red label with an arrow, then **进入漫游** to start walking. **考据** opens historical references where available.
 

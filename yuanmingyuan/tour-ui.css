@@ -91,3 +91,7 @@ button.musicKey{min-width:34px;min-height:34px;color:#7b3927;vertical-align:midd
  #routeList #itineraries article>a{align-content:center}
  #routeList #itineraries article>a:after{line-height:36px}
 }
+@media(orientation:portrait){
+ body.playing #game #stops #follow{display:none!important}
+ .tour #map canvas,body.playing>canvas{touch-action:none}
+}

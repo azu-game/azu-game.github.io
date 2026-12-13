@@ -78405,7 +78405,7 @@ function renderWalk(sample=performance.now()){
  const where=region+' · '+(performance.now()<manualUntil?'手动环顾':'自动跟随')
  if($('where').textContent!==where)$('where').textContent=where
  let a=vw()/vh(),f=a<1?65:44;if(pc.aspect!==a||pc.fov!==f){pc.aspect=a;pc.fov=f;pc.updateProjectionMatrix()}
- visitor.pose(sample*.001,stride/(Math.PI*2),walking?.94:0,0,0,.7,.125);doll.visible=true;doll.position.set(px,py+.006,pz);
+ visitor.pose(sample*.001,stride/(Math.PI*2),walking&&footMotion?.94:0,0,0,.7,.125);doll.visible=true;doll.position.set(px,py+.006,pz);
  let dt=clamp((sample-lastTime)/1000,0,.108);lastTime=sample;
  let dx=Math.sin(look),dz=Math.cos(look),angle=Math.atan(.513*Math.tan(pc.fov*Math.PI/360)),base=clamp(tilt+angle,.135,1.23),limit=dist;
  // Sweep the boom from the shoulders. Shorten it near walls and raise it above low obstacles.
@@ -78433,6 +78433,16 @@ function renderWalk(sample=performance.now()){
  pc.rotation.set(-Math.atan2(height-.395,r)+Math.min(angle*.67,r*.19),look,0,'YXZ');
  distant.position.copy(pc.position);R.render(S,pc)
 }
+
+// In portrait the stick steers the character. Ignore small sideways errors on straight walks.
+function steerStick(x,y,dt,rate){
+ const axis=(n,d)=>Math.sign(n)*Math.min(1,Math.max(0,(Math.abs(n)-d)/(1-d)))
+ const lateral=axis(x,.16),forward=axis(y,.12)
+ const target=-lateral*(.72+.28*Math.abs(lateral))*(1.98-.48*Math.abs(forward))
+ const next=rate+(target-rate)*(1-Math.exp(-dt*(target?13:22)))
+ return [forward,next]
+}
+let steering=0,footMotion=false
 function step(t){
  if(!play)return;
  let dt=clamp((t-then)/1000,0,.108);then=t;
@@ -78441,19 +78451,29 @@ function step(t){
   loop=requestAnimationFrame(step);return
  }
  let k=(a,b)=>Number(keys.has(a)||keys.has(b)),u=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft')+stickX,v=k('KeyW','ArrowUp')-k('KeyS','ArrowDown')+stickZ;
+ const assisted=vw()<=vh()
  let mag=Math.hypot(u,v),redraw=false;
+ if(assisted){
+  const [speed,rate]=steerStick(u,v,dt,steering)
+  steering=rate;mag=Math.max(Math.abs(speed),Math.abs(rate))
+  if(mag>.001){heading+=rate*dt;doll.rotation.y=heading+Math.PI}
+  u=0;v=speed
+  const delta=heading-look
+  if(Math.abs(delta)>.0001){look+=delta*(1-Math.exp(-dt*11));redraw=true}
+  if(mag>.001)mag=Math.max(.1,Math.abs(v))
+ }
  if(mag>.09){
-  if(!walking)heading=look;
+  if(!assisted&&!walking)heading=look;
   walking=true;
   let d=(keys.has('ShiftLeft')||keys.has('ShiftRight')?fastPace:walkPace)*dt/Math.max(1,mag);
   let dx=d*(u*Math.cos(heading)-v*Math.sin(heading)),dz=d*(-v*Math.cos(heading)-u*Math.sin(heading)),n=Math.max(1,Math.ceil(Math.hypot(dx,dz)*25)),x=px,z=pz;
-  for(let i=0;i<n;i++)if(!move(dx/n,dz/n)){move(dx/n,0);move(0,dz/n)}
+  if(dx||dz)for(let i=0;i<n;i++)if(!move(dx/n,dz/n)){move(dx/n,0);move(0,dz/n)}
   let len=Math.hypot(px-x,pz-z);
-  if(len>.0001){
-   stride=(stride+Math.min(len*5.2/walkScale,dt*(len/dt>walkPace+.1*walkScale?19.3:16.4)))%(Math.PI*2);doll.rotation.y=Math.atan2(px-x,pz-z);
+  footMotion=len>.0001; if(footMotion){
+   stride=(stride+Math.min(len*5.2/walkScale,dt*(len/dt>walkPace+.1*walkScale?19.3:16.4)))%(Math.PI*2);if(!assisted)doll.rotation.y=Math.atan2(px-x,pz-z);
    if(t>manualUntil&&!drag&&!pinch){
     let desired=Math.atan2(x-px,z-pz),delta=deltaAng(desired,look);
-    look+=clamp(delta*(1-Math.exp(-2.7*dt)),-dt*1.97,dt*1.97);
+    if(!assisted)look+=clamp(delta*(1-Math.exp(-2.7*dt)),-dt*1.97,dt*1.97);
     let climbing=py>.06&&py<3.2||pz< -14.5&&Math.abs(pz+16.55)<1.8;
     let elevation=climbing?.282:py>2?.224:Math.abs(pz)<7?.228:.074;
     tilt+=(elevation-tilt)*(1-Math.exp(-dt*3.1));
@@ -78473,10 +78493,11 @@ function overviewWater(t){
 }
 function jump(id){then=lastTime=performance.now();padReset();lensLift=null;boom=1;walking=false;manualUntil=0;for(let [m] of limbs)m.rotation.x=0;keys.clear();stickX=stickZ=0;
 [px,pz,look,tilt,dist]=({southern:[11.35,-4,Math.PI/2,-.08,3.85],start:[0,21.4,0,-.085,4.65],stairs:[-10.6,9.35,-1.32,-.10,4.45],porch:[0,7.4,Math.PI,.46,2.5],tank:[-11.35,-4,-Math.PI/2,-.08,3.85],rear:[0,-24.55,Math.PI,-.118,5.8],turn:[0,-17.28,-Math.PI/2,-.32,2.3],upper:[0,-15.79,-1.622,.368,2.2],pool:[-3.24,15.93,-.34,-.14,2.92]})[id];
-dist=8;py=surface(px,pz)??0;doll.rotation.y=look+Math.PI;$('status').textContent='游园模式　·　西楼面宽约 30 个身高';draw()}
+heading=look;steering=0;dist=8;py=surface(px,pz)??0;doll.rotation.y=look+Math.PI;$('status').textContent='游园模式　·　西楼面宽约 30 个身高';draw()}
 function enterWalk(){if(play)return;cancelAnimationFrame(frame);for(let g of groups){g.rotation.x=0;g.visible=true}mode(false);play=true;horizon.visible=true;document.body.classList.add('playing');$('go').textContent='建筑总览';S.background=sky;S.fog=new T.Fog(0xeeeae0,30,58);doll.traverse(o=>o.castShadow=false);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;then=performance.now();jump('start');loop=requestAnimationFrame(step)}
 function exitWalk(){padReset();horizon.visible=false;play=false;cancelAnimationFrame(loop);keys.clear();doll.visible=false;R.shadowMap.autoUpdate=true;S.background=new T.Color(0xf4e9d4);S.fog=null;document.body.classList.remove('playing');$('go').textContent='小人漫游'}
 onkeydown=e=>{if(!play||e.target.tagName==='SELECT'||document.querySelector('dialog[open]'))return;if(e.code.startsWith('Arrow'))e.preventDefault();keys.add(e.code)};onkeyup=e=>keys.delete(e.code);function pauseStep(){
+ heading=look;
  keys.clear();drag=null;pinch=null;fingers.clear();padReset();walking=false
  for(let [m] of limbs)m.rotation.x=0
  then=lastTime=performance.now()
@@ -78484,7 +78505,7 @@ onkeydown=e=>{if(!play||e.target.tagName==='SELECT'||document.querySelector('dia
 onblur=pauseStep;document.addEventListener('visibilitychange',pauseStep);
 $('follow').onclick=()=>{manualUntil=0;look=doll.rotation.y-Math.PI;heading=look;tilt=py>.05?.4:.075;dist=8;boom=1;lensLift=null;draw()};
 let pad=$('pad'),padFinger=null
-function padReset(){padFinger=null;stickX=stickZ=0;$('nub').style.transform=''}
+function padReset(){steering=0;padFinger=null;stickX=stickZ=0;$('nub').style.transform=''}
 pad.onpointerdown=e=>{if(padFinger!==null)return;e.preventDefault();padFinger=e.pointerId;pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
 pad.onpointermove=e=>{
  if(e.pointerId!==padFinger)return
@@ -78630,7 +78651,7 @@ function choose(i,smooth=true){
 function begin(){
  if(play)return;
  cancelAnimationFrame(motion);let pos=visited?[px,py,pz,look,tilt,dist,doll.rotation.y]:null;enterWalk();orient();
- if(selected>=0)jump(places[selected][3]);else if(pos){[px,py,pz,look,tilt,dist,doll.rotation.y]=pos;dist=8;boom=1;lensLift=null;draw()}
+ if(selected>=0)jump(places[selected][3]);else if(pos){[px,py,pz,look,tilt,dist,doll.rotation.y]=pos;dist=8;heading=look;boom=1;lensLift=null;draw()}
  visited=true
 }
 function toGarden(id){
@@ -78658,9 +78679,12 @@ el.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId))return;finger
 for(let evt of ['pointercancel','pointerup','lostpointercapture'])el.addEventListener(evt,e=>{fingers.delete(e.pointerId);pinch=null});
 
 onkeydown=e=>{if($('compareZoom').open||$('hallStory').open)return;if(e.code==='KeyM'){atlas();return}if($('atlas').open||$('compareZoom').open)return;if(e.code==='Escape'){if(!document.querySelector('aside').hidden){$('x').click();return}toGarden(220);return}prevKey(e)};
+for(const type of ['pointerdown','pointermove','wheel'])el.addEventListener(type,e=>{
+ if(play&&vw()<=vh()){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}
+},{capture:true,passive:false})
 const initWheel=el.onwheel;el.onwheel=e=>{cancelAnimationFrame(motion);initWheel(e)};
 el.addEventListener('pointerdown',()=>cancelAnimationFrame(motion));
-onresize=()=>{layout();padReset();drag=null;fingers.clear();pinch=null;fit();orient();if(!play&&active==='reset')choose(selected,false)};
+onresize=()=>{layout();if(play&&vw()<=vh()){heading=look;dist=8;manualUntil=0;tilt=py>.05?.24:.075}padReset();drag=null;fingers.clear();pinch=null;fit();orient();if(!play&&active==='reset')choose(selected,false)};
 $('infoView').onclick=()=>{
  keys.clear();document.querySelector('aside').hidden=true;
  const dialog=$('compareZoom');

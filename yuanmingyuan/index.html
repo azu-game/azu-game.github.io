@@ -6719,16 +6719,29 @@ function approachFraming(t,r){
  const court=ease((progress-11)/8)
  return {strength,view:mix(31,36,court),rise:mix(2.79,3.56,court),bias:mix(.105,.112,court)}
 }
+
+// In portrait the stick steers the character. Ignore small sideways errors on straight walks.
+function steerStick(x,y,dt,rate){
+ const axis=(n,d)=>Math.sign(n)*Math.min(1,Math.max(0,(Math.abs(n)-d)/(1-d)))
+ const lateral=axis(x,.16),forward=axis(y,.12)
+ const target=-lateral*(.72+.28*Math.abs(lateral))*(1.98-.48*Math.abs(forward))
+ const next=rate+(target-rate)*(1-Math.exp(-dt*(target?13:22)))
+ return [forward,next]
+}
 function sizeWalk(){
  const t=travel
  t.w=board.clientWidth;t.h=board.clientHeight
- t.rot=false
+ const portrait=t.w<=t.h
+ if(portrait!==t.portrait){
+  releaseWalk();t.portrait=portrait;t.manual=0
+  if(portrait){t.dist=15;t.heading=t.yaw;t.tilt=.105}
+ }
  t.cam.aspect=t.w/t.h;t.cam.fov=t.baseFov=t.w<t.h?64:t.w/t.h>1.93?44:47;t.cam.updateProjectionMatrix()
  renderer.setPixelRatio(min(devicePixelRatio,Math.min(1.75,sqrt(2200000/(t.w*t.h)))))
  renderer.setSize(t.w,t.h,false);t.changed=true
 }
 function releaseWalk(){
- let t=travel;t.keys.clear();t.u=t.v=0;t.padID=null;t.fingers.clear();t.vx=t.vz=t.turn=0
+ let t=travel;t.keys.clear();t.steer=0;t.u=t.v=0;t.padID=null;t.fingers.clear();t.vx=t.vz=t.turn=0
  pad.querySelector('i').style.transform='';t.moving=false;t.changed=true
  if(t.actor)for(let [m] of t.actor.limbs)m.rotation.x=0
 }
@@ -6757,7 +6770,7 @@ function enterWalk(id,resume=false){
  if(resume&&t.resume?.id===id){
   const b=t.resume
   ;[t.x,t.z,t.ground,t.eye,t.yaw,t.tilt,t.dist,t.boom,t.actor.doll.rotation.y]=b.pose
-  t.heading=t.yaw;t.manual=0;stops.value=b.stop
+  t.heading=t.yaw;t.manual=0;if(t.portrait)t.dist=15;stops.value=b.stop
   animateJets(performance.now());drawWalk(1)
  }else walkTo(area.arrivals?.[id]||0)
  t.resume=null
@@ -6886,22 +6899,37 @@ function walkLoop(time){
  }
  const key=(a,b)=>Number(t.keys.has(a)||t.keys.has(b))
  let u=t.u+key('KeyD','ArrowRight')-key('KeyA','ArrowLeft'),v=t.v+key('KeyW','ArrowUp')-key('KeyS','ArrowDown')
+ const assisted=t.portrait
  let mag=hypot(u,v),draw=t.changed
+ if(assisted){
+  const [speed,rate]=steerStick(u,v,dt,t.steer||0)
+  t.steer=rate;mag=Math.max(Math.abs(speed),Math.abs(rate))
+  if(mag>.001){
+   t.heading+=rate*dt
+   t.actor.doll.rotation.y=t.heading-t.area.a+π
+  }
+  u=0;v=speed
+  const delta=t.heading-t.yaw
+  if(abs(delta)>.0001){t.yaw+=delta*(1-Math.exp(-dt*11));draw=true}
+  if(mag>.001)mag=max(.1,abs(v))
+ }
  if(mag>.09){
-  if(!t.moving)t.heading=t.yaw
+  if(!assisted&&!t.moving)t.heading=t.yaw
   t.moving=true
   let d=dt*(key('ShiftLeft','ShiftRight')?fastPace:walkPace)/max(1,mag)
   let dx=d*(u*cos(t.heading)-v*sin(t.heading)),dz=d*(-v*cos(t.heading)-u*sin(t.heading))
   let x=t.x,z=t.z,prior=t.yaw
-  advance(dx,dz)
+  if(dx||dz)advance(dx,dz)
   let l=hypot(t.x-x,t.z-z)
   t.step=(t.step+min(l*5.2/walkScale,dt*(l/dt>walkPace+.1*walkScale?19.3:16.4)))%τ;t.vx=(t.x-x)/dt;t.vz=(t.z-z)/dt;t.turn=0
   if(l>.0001){
-   t.actor.doll.rotation.y=atan2(t.x-x,t.z-z)-t.area.a
+   if(!assisted)t.actor.doll.rotation.y=atan2(t.x-x,t.z-z)-t.area.a
    if(time>t.manual&&!t.fingers.size){
+    if(!assisted){
     let delta=atan2(x-t.x,z-t.z)-t.yaw
     t.yaw+=clamp(atan2(sin(delta),cos(delta))*(1-Math.exp(-dt*2.7)),-dt*1.97,dt*1.97)
     t.turn=(t.yaw-prior)/dt
+    }else t.turn=t.steer
     let rise=abs(t.ground-t.eye)>.083
     t.tilt=mix(t.tilt,rise?.24:t.ground>1.66?.156:.091,1-Math.exp(-dt*2.25))
    }
@@ -6930,13 +6958,13 @@ document.addEventListener('visibilitychange',()=>{
  travel.then=performance.now()
 })
 function touchPoint(e){
- return travel.rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY]
+ return [e.clientX,e.clientY]
 }
 function stick(e){
  let t=travel
  if(e.pointerId!==t.padID)return
  let b=pad.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2
- if(t.rot)[dx,dy]=[dy,-dx]
+
  let r=pad.offsetWidth*stickReach,d=max(r,hypot(dx,dy))
  t.u=dx/d;t.v=-dy/d;pad.querySelector('i').style.transform='translate('+r*t.u+'px,'+(-r*t.v)+'px)'
 }
@@ -6950,7 +6978,7 @@ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
  travel.u=travel.v=0;travel.padID=null;pad.querySelector('i').style.transform=''
 }
 board.addEventListener('pointerdown',e=>{
- if(!walkingMode||travel.fingers.size>1)return
+ if(!walkingMode||travel.portrait||travel.fingers.size>1)return
  travel.fingers.set(e.pointerId,touchPoint(e));board.setPointerCapture(e.pointerId)
 })
 function pinchDistance(){
@@ -6972,7 +7000,7 @@ board.addEventListener('pointermove',e=>{
 for(let name of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(name,e=>travel.fingers.delete(e.pointerId))
 board.addEventListener('wheel',e=>{
  if(!walkingMode)return
- e.preventDefault();travel.dist=clamp(travel.dist*Math.exp(e.deltaY*.0024),3.5,15);travel.changed=true
+ e.preventDefault();if(travel.portrait)return;travel.dist=clamp(travel.dist*Math.exp(e.deltaY*.0024),3.5,15);travel.changed=true
 },{passive:false})
 for(let d of [record,shelf])d.addEventListener('close',releaseWalk)
 
