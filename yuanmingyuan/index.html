@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hans"><head><link rel="preload" as="image" href="images/dawn.webp"><link rel="preload" as="image" href="images/ink.webp">
+<!doctype html><html lang="zh-Hans"><head><link rel="preload" as="image" href="images/dawn.webp"><link rel="preload" as="image" href="images/inscription.webp">
 <link rel="preload" href="model/three.bin" as="fetch" crossorigin><link rel="preload" href="model/garden.bin" as="fetch" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>走进圆明园 · 古装漫游</title>
 <style>
 :root{--bg:#faf8f1;--line:#d8d5c6;--ink:#273f39;--mute:#6b736a;--red:#a0442c;--top:72px;--bottom:49px;--song:"Songti SC","STSong","Source Han Serif SC",SimSun,serif}
@@ -57,9 +57,9 @@ body{background:radial-gradient(ellipse at 41% 26%,#fff8e6 4%,#f2e8cf 58%,#e2d1b
 #map.busy,#map.busy *{cursor:grabbing!important}#map.busy #spots *{pointer-events:none!important}
 #map canvas{display:block;width:100%;height:100%}
 #cover{position:fixed;inset:0;z-index:30;isolation:isolate;overflow:hidden;text-align:center;background:linear-gradient(140deg,#e3ebe2,#fffbeb 46%,#f4e6cc);color:#362e20;touch-action:none}
-#cover .panorama{position:absolute;inset:0;background:url(images/dawn.webp) 52% center/cover no-repeat;z-index:-2}
-#cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fbf2dc 0%,#fff4dccc 7%,transparent 24%);pointer-events:none;z-index:-1}
-#cover h2{position:absolute;top:14%;left:50%;transform:translate(-50%,-50%);width:min(52vw,39vh,448px);margin:0;mix-blend-mode:multiply}
+#cover .panorama{position:absolute;inset:0;background:url(images/dawn.webp) 51% 39%/cover no-repeat;z-index:-2}
+#cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fcf4dffa 0%,#fff4dceb 7%,transparent 20%);pointer-events:none;z-index:-1}
+#cover h2{position:absolute;top:14%;left:50%;transform:translate(-50%,-50%);width:min(52vw,39vh,448px);margin:0;}
 #cover h2 img{display:block;width:100%}
 #cover h2 span{position:absolute;right:-4%;bottom:16%;border:1px solid #fff1d1;outline:1px solid #a13720;background:#a13720;color:#fff0d1;border-radius:2px;writing-mode:vertical-rl;font:600 clamp(10px,1.62vh,18px)/1.38 var(--song);letter-spacing:.12em;padding:.14em 0}
 #cover .opening{position:absolute;bottom:calc(3.4% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(66%,310px);text-shadow:0 1px 5px #fff9e9}
@@ -67,12 +67,13 @@ body{background:radial-gradient(ellipse at 41% 26%,#fff8e6 4%,#f2e8cf 58%,#e2d1b
 #loadBar{display:block;width:1%;height:100%;background:#a33821;transition:width .22s}
 #cover p{font:600 13px var(--song);color:#54432c;letter-spacing:.18em;margin:0 0 9px}
 #cover small{font:500 12px var(--song);letter-spacing:.16em;color:#783d26}
-#fallback{display:block;margin-top:10px}
+
 @media(max-aspect-ratio:1/1){
- #cover .panorama{top:22%;bottom:10%;background-position:52% 50%;mask-image:linear-gradient(transparent,#000 19%,#000 79%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 19%,#000 79%,transparent)}
- #cover:before{content:"";position:absolute;right:12%;top:27%;width:10vw;aspect-ratio:1;border-radius:50%;background:linear-gradient(#eb9364a3,#efc49742);z-index:-1}
- #cover h2{width:min(62vw,32vh);top:17%}
- #cover .opening{bottom:calc(5.5% + env(safe-area-inset-bottom))}
+ #cover .panorama{transform:translateY(-7%);background-position:52.6% center;mask-image:linear-gradient(black 90%,transparent);-webkit-mask-image:linear-gradient(black 90%,transparent)}
+ #cover:before{content:"";position:absolute;right:7%;top:5%;width:min(11vw,7vh);aspect-ratio:1;border-radius:50%;background:linear-gradient(#e78e5a8f,#efc49752);z-index:-1}
+ #cover h2{width:min(64vw,32vh);top:14%}
+ #cover .opening{bottom:calc(3.5% + env(safe-area-inset-bottom))}
+ #cover:after{background:linear-gradient(0deg,#fbf1da 0%,#fff4dceb calc(8% + env(safe-area-inset-bottom)),transparent calc(22% + env(safe-area-inset-bottom)))}
  #cover .rail{margin-bottom:17px}
  #cover p{margin-bottom:13px}
 }
@@ -84,7 +85,7 @@ body{background:radial-gradient(ellipse at 41% 26%,#fff8e6 4%,#f2e8cf 58%,#e2d1b
  #cover small{font-size:10px}
 }
 
-#cover h2 img{filter:contrast(1.2) brightness(1.05)}
+
 .court{position:fixed;inset:0;z-index:9999999;width:100%;height:100%;border:none;background:#f5efdd}
 iframe.court[hidden]{display:block!important;visibility:hidden;pointer-events:none}
 #tip{background:none;text-shadow:0 1px 3px var(--bg)}
@@ -226,23 +227,23 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 <dialog id="routeList"><div class="line"><h2>选择景点</h2><button class="close" aria-label="关闭">×</button></div><div id="itineraries"></div></dialog>
 <dialog id="record"><div class="line"><h2 id="recordTitle"></h2><button class="close" aria-label="关闭">×</button></div><div id="recordDetail"></div></dialog>
 <div id="cover"><div class="panorama"></div>
-<h2><img src="images/ink.webp" alt="圆明园" width="633" style="height:auto"><span>三园</span></h2>
+<h2><img src="images/inscription.webp" alt="圆明园" width="633" style="height:auto"><span>三园</span></h2>
 <div class="opening"><div class="rail"><i id="loadBar"></i></div>
 <p id="loading" role="status">展开三园底图</p><small>阿祖玩AI原创</small>
-<a id="fallback" href="plan.html" hidden>查看平面图</a></div></div>
+</div></div>
 <div id="tip"><b>圆明三园 · 纸模总图</b><span>1860 年前夕 · 历史格局研究稿</span></div>
 <div id="current" hidden aria-live="polite"><button aria-label="取消选中">×</button><small></small><h2></h2><p id="abstract"></p><div class="reading"><button id="readPlace" aria-haspopup="dialog">详细介绍</button><a hidden>进入漫游</a></div></div>
 <svg id="compass" width="40" height="67" viewBox="0 0 40 67" aria-label="上北下南"><text x="20" y="13" fill="#204639" font-size="14" text-anchor="middle">北</text><circle cx="20" cy="42" r="17.2" stroke="#a3ad9e" fill="#faf8f1"/><path d="M20 19L29 52L20 46L11 52Z" fill="#315748"/><path d="M20 19V46L11 52Z" fill="#ad4930"/></svg>
 <div id="ruler"><span></span><div></div></div>
-<footer><div id="instructions">拖动旋转　·　右键平移　·　滚轮缩放</div><span class="note"><button id="toHai">海晏堂水法</button></span><div class="acts"><a href="#plan">对照平面图</a></div></footer>
+<footer><div id="instructions">拖动旋转　·　右键平移　·　滚轮缩放</div><span class="note"><button id="toHai">海晏堂水法</button></span><div class="acts"><a role="button" tabindex="0">对照平面图</a></div></footer>
 <dialog id="story" aria-labelledby="storyTitle"><div class="line"><div><small id="storyGarden"></small><h2 id="storyTitle"></h2></div><button class="close" aria-label="关闭详细介绍">×</button></div><div id="storyBody"></div><button id="toRecord" hidden>查看考据与对照图</button></dialog><dialog id="catalog" aria-label="景名索引"><div class="line"><input id="query" type="search" placeholder="搜索景名、别名或园名" autocomplete="off" aria-label="搜索景名、别名或园名"><button class="close" aria-label="关闭搜索">×</button></div><div id="count"></div><div id="results"></div></dialog>
 <dialog id="sources"><div class="line"><h2>纸模考据</h2><button class="close" aria-label="关闭考据">×</button></div>
-<p>仕女与书生均为纸艺创作形象。仕女衣饰与高髻参考<a target="_blank" rel="noopener" href="https://www.dpm.org.cn/collection/paint/231820.html">故宫博物院藏《雍亲王题书堂深居图》</a>。人物比例和游览路线为展示设定。</p><p>圆明园在西，长春园在东，绮春园在东南。图以 1860 年劫焚前夕为目标，按历史研究图的分期图例保留当时可考的建筑平面，略去已拆改的早期轮廓及现代仿建。景名取通行名称，部分旧名可用搜索查找。</p>
+<p>仕女与书生均为纸艺创作形象。仕女衣饰与高髻参考故宫博物院藏《雍亲王题书堂深居图》。人物比例和游览路线为展示设定。</p><p>圆明园在西，长春园在东，绮春园在东南。图以 1860 年劫焚前夕为目标，按历史研究图的分期图例保留当时可考的建筑平面，略去已拆改的早期轮廓及现代仿建。景名取通行名称，部分旧名可用搜索查找。</p>
 <p>建筑依据图上平面轮廓折起。山丘依山形线叠层，屋顶样式、建筑高度、配色与树木位置为纸模示意。远景适当加厚竖向纸层以便识别。地图保留可辨的桥道，宫门外缘、局部岸线和尺度均有概化。</p>
-<ul><li><a target="_blank" rel="noopener" href="https://doi.org/10.14279/depositonce-566">Shuang Zhang，柏林工业大学，2004</a>。据<a href="https://depositonce.tu-berlin.de/bitstreams/a468c22a-4038-4bd7-9b4f-1777211e9f10/download#page=188" target="_blank" rel="noopener">附图与景区表</a>重绘，原图为 1707—1860 年历史分期研究。</li>
-<li><a href="https://www.yuanmingyuanpark.cn/xs/yjbg/202008/P020200803370589108407.pdf#page=28" target="_blank" rel="noopener">圆明园大宫门地区研究</a>，宫门、内河与正大光明殿的布局。</li><li><a target="_blank" rel="noopener" href="https://www.dpm.org.cn/ancient/hall/158709.html">故宫博物院《御制圆明园四十景诗》</a></li>
-<li>北京市三山五园地区传统地名保护名录<a target="_blank" rel="noopener" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202406/P020240621538260152578.pdf#page=6">第一批</a>、<a target="_blank" rel="noopener" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202510/P020251013356957825213.pdf#page=6">第二批</a></li><li><a href="https://www.yuanmingyuanpark.cn/xs/ktsb/202602/t20260203_4804592.html" target="_blank" rel="noopener">《圆明园研究》第 94 期</a>，宫门区的灰瓦、配色与院落铺装。</li><li><a href="https://www.dpm.org.cn/Uploads/File/pdf/ae/da/7a/aeda7ae9d9cb01f9a759dd10b3926f51.pdf" target="_blank" rel="noopener">故宫博物院所刊出入贤良门复原研究</a>，门殿开间和各时期的差异。</li></ul>
-<details><summary style="cursor:pointer;color:#8f3a22">景点文字参考资料</summary><ul><li><a target="_blank" rel="noopener" href="https://www.yuanmingyuanpark.cn/cgll/zyjd/ymy/jzjq/201101/t20110104_231402.html">圆明园遗址公园 · 上下天光</a></li><li><a target="_blank" rel="noopener" href="https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10864881/2020091610102620578.pdf#page=60">北京市文物局 · 藻园研究</a></li><li><a target="_blank" rel="noopener" href="https://www.yuanmingyuanpark.cn/cgll/zyjd/ccy/201101/t20110105_231499.html">圆明园遗址公园 · 思永斋</a></li><li><a target="_blank" rel="noopener" href="https://www.yuanmingyuanpark.cn/cgll/zyjd/ccy/201101/t20110105_231497.html">圆明园遗址公园 · 海岳开襟与流香渚</a></li><li><a target="_blank" rel="noopener" href="https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/515616/2018052316154451238.pdf#page=48">北京市文物局 · 养雀笼考古资料</a></li><li><a target="_blank" rel="noopener" href="https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231484.html">圆明园遗址公园 · 鉴碧亭与天心水面</a></li><li><a target="_blank" rel="noopener" href="https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/ylfj/00baad8cc3da4c6a901378da7919d9a8.htm">中国人民大学清史研究所 · 生冬室</a></li><li><a target="_blank" rel="noopener" href="https://www.dpm.org.cn/Uploads/File/2018/06/15/u5b23730ae0e5a.pdf#page=10">故宫博物院 · 惠济祠与河神庙</a></li><li><a target="_blank" rel="noopener" href="https://www.yuanmingyuanpark.cn/xs/yjbg/202008/P020200803370589108407.pdf#page=171">圆明园研究 · 绮春园西路</a></li></ul></details><p>远山根据园景构图绘制，山形和高度为纸艺表现，未按实测天际线复原。</p><p>原图 102 个编号景区，另补 15 个宫门、水面和景点定位。不同名录的景区划分存在差异，图上数量不代表建筑总数。</p></dialog>
+<ul><li>Shuang Zhang，柏林工业大学，2004。据附图与景区表重绘，原图为 1707—1860 年历史分期研究。</li>
+<li>圆明园大宫门地区研究，宫门、内河与正大光明殿的布局。</li><li>故宫博物院《御制圆明园四十景诗》</li>
+<li>北京市三山五园地区传统地名保护名录第一批、第二批</li><li>《圆明园研究》第 94 期，宫门区的灰瓦、配色与院落铺装。</li><li>故宫博物院所刊出入贤良门复原研究，门殿开间和各时期的差异。</li></ul>
+<details><summary style="cursor:pointer;color:#8f3a22">景点文字参考资料</summary><ul><li>圆明园遗址公园 · 上下天光</li><li>北京市文物局 · 藻园研究</li><li>圆明园遗址公园 · 思永斋</li><li>圆明园遗址公园 · 海岳开襟与流香渚</li><li>北京市文物局 · 养雀笼考古资料</li><li>圆明园遗址公园 · 鉴碧亭与天心水面</li><li>中国人民大学清史研究所 · 生冬室</li><li>故宫博物院 · 惠济祠与河神庙</li><li>圆明园研究 · 绮春园西路</li></ul></details><p>远山根据园景构图绘制，山形和高度为纸艺表现，未按实测天际线复原。</p><p>原图 102 个编号景区，另补 15 个宫门、水面和景点定位。不同名录的景区划分存在差异，图上数量不代表建筑总数。</p></dialog>
 <script src="garden.js"></script><script>/*
 The MIT License
 
@@ -6218,7 +6219,7 @@ function annotate(){
   }
  }
  function mark(id){
-  if(active===220||sites.has(active)&&sites.get(active)===sites.get(id)&&zoom>3||active===id&&sites.has(id))return;let [,n,x,z]=byId.get(id);if(isVisit(id))n+=" ↗";let popular=mainSites.indexOf(id),chosen=id===active
+  if(active===220||sites.has(active)&&sites.get(active)===sites.get(id)&&zoom>3||active===id&&sites.has(id))return;let [,n,x,z]=byId.get(id);let popular=mainSites.indexOf(id),chosen=id===active
   if(!chosen&&!(atGate&&id===147)){
    if(id===230)return
    if(region&&floor(id/100)!==region&&!tracking)return
@@ -7116,7 +7117,7 @@ board.addEventListener('wheel',e=>{
 },{passive:false})
 for(let d of [record,shelf])d.addEventListener('close',releaseWalk)
 
-const archiveNotes={"147":{"title":"圆明园大宫门","desc":"大宫门是圆明园南侧的正门。门前东西各有五间朝房，外侧长房在南端转折，夹道通往两侧院落。穿门沿御路过桥，经出入贤良门可达正大光明殿。门址和踏步参照考古简报，门前纵深为总图展示压缩。树列和夹道院落参考研究图 2-28，房屋高度、色彩与铺装为推演。","links":[["大宫门考古简报","https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/515607/2018071114324641086.pdf#page=82"],["出入贤良门复原研究","https://www.dpm.org.cn/Uploads/File/pdf/ae/da/7a/aeda7ae9d9cb01f9a759dd10b3926f51.pdf"],["宫门区研究","https://www.yuanmingyuanpark.cn/xs/yjbg/202008/P020200803370589108407.pdf#page=28"],["原画图版","https://commons.wikimedia.org/wiki/File:Hall_of_Rectitude_and_Honor.jpg"],["门前院落与树列叠合图","https://www.yuanmingyuanpark.cn/xs/yjbg/202008/P020200803370589108407.pdf#page=51"]],"caption":"乾隆九年（1744）宫廷原画"},"101":{"title":"正大光明","desc":"正大光明殿位于宫门区中轴北端，是清帝在园内举行朝会和典礼的场所。七间殿面朝开阔的月台，院中以较窄的御路贯通宫门。模型依据基址和院落研究安排尺度，檐高、彩画与陈设按纸模展示推定。","links":[["宫门区布局","https://www.yuanmingyuanpark.cn/xs/yjbg/202008/P020200803370589108407.pdf#page=28"],["院落铺装与建筑设色","https://www.yuanmingyuanpark.cn/xs/ktsb/202602/t20260203_4804592.html"],["原画图版","https://commons.wikimedia.org/wiki/File:Hall_of_Rectitude_and_Honor.jpg"]],"caption":"乾隆九年（1744）宫廷原画"},"220":{"title":"海晏堂","desc":"海晏堂西面两道弧形石梯从喷水池两侧升向楼前。十二尊铜首石身像依时辰喷水，纸模总览持续演示齐喷。建筑参考铜版画和奥尔末的残迹照片，尚无可靠原件图像的兽首、石身配色和喷流参数均属推演。","links":[["故宫博物院 · 水法","https://www.dpm.org.cn/lemmas/244051.html"],["西面铜版画","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=22"],["奥尔末旧影","https://visualizingcultures.mit.edu/garden_perfect_brightness_03/ymy3_essay.pdf#page=40"]],"caption":"奥尔末摄 · 1873 年残迹"},"221":{"title":"远瀛观","desc":"远瀛观建在大水法北侧的高台上。主殿中部升高，左右翼向前伸出，两端的小楼在铜版画中十分醒目。立面参考乾隆铜版画及毁后影像，钟面、雕花和屋面颜色以简化纸艺表现。","links":[["远瀛观正面图","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=27"],["奥尔末旧影","https://visualizingcultures.mit.edu/garden_perfect_brightness_03/ymy3_essay.pdf#page=42"],["西洋楼园林研究","https://www.yuanmingyuanpark.cn/xs/ktsb/202505/t20250506_4768240.html"]],"caption":"奥尔末摄 · 1873 年门廊残迹"},"226":{"title":"大水法","desc":"大水法以高台下的石龛为背景，菊花式水池中有十犬逐鹿，鹿角分出八道水柱。东西两侧各立一座十三级喷水塔。动物姿态、管口位置、喷流高低和齐喷节奏按图像关系推演。","links":[["水法石刻数字化记录","https://www.beijing.gov.cn/renwen/sy/whkb/202007/t20200723_1956970.html"],["北京市园林绿化局 · 水法","https://yllhj.beijing.gov.cn/ztxx/lhysh/sh/202209/t20220915_2816119.shtml"],["大水法铜版画","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=28"]],"caption":"清代铜版画 · 大水法正面"},"227":{"title":"观水法","desc":"观水法面北，隔池可同时看见喷泉、石龛与远瀛观。模型以弧列石屏、台座和两侧庭园装饰表现观赏位置。旧照可核对屏身和顶部外形，宝座与雕纹依据铜版画概括。","links":[["观水法铜版画","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=29"],["石屏旧影","https://visualizingcultures.mit.edu/garden_perfect_brightness_03/ymy3_essay.pdf#page=43"]],"caption":"奥尔末摄 · 1873 年石屏"},"103":{"title":"九洲清晏与慎德堂","desc":"前湖与后湖之间的南岛是帝后起居区域。道光年间曾添建慎德堂，中路又在火后重建。模型采用晚期格局，区分七间奉三无私殿、带后抱厦的五间九洲清晏殿与西路三卷顶慎德堂。下方乾隆旧画早于这些改造，适合对照岛岸和总体格局。","links":[["慎德堂营建研究","https://www.yuanmingyuanpark.cn/xs/ktsb/202601/t20260109_4800867.html"],["故宫博物院 · 样式雷图档","https://www.dpm.org.cn/Uploads/File/pdf/04/15/64/0415644d08b1c8595934b21d74782b79.pdf"],["原画图版","https://commons.wikimedia.org/wiki/File:Emperor%E2%80%99s_Private_Residence.jpg"],["奉三无私殿","https://www.yuanmingyuanpark.cn/xs/ktsb/202304/t20230423_4598391.html"],["九洲清晏殿后抱厦","https://www.yuanmingyuanpark.cn/xs/ktsb/202006/t20200618_4410271.html"]],"caption":"乾隆九年（1744）宫廷原画"},"115":{"title":"万方安和","desc":"这座水殿从中央十字向四面折转，中央十三间与四翼各五间组成三十三间。模型保留东北板桥和南面码头，按图档表现卷棚顶与外周廊。各室题名及用途存在不同解释，这里只开放外廊。","links":[["故宫博物院院刊 · 万方安和九咏空间再探","https://www.dpm.org.cn/journal/246859.html"],["论文图版及尺寸","https://www.dpm.org.cn/Uploads/File/2018/06/01/u5b112236babf8.pdf#page=12"],["原画图版","https://commons.wikimedia.org/wiki/File:Universal_Peace_Building.jpg"]],"caption":"乾隆九年（1744）宫廷原画"},"309":{"title":"正觉寺","desc":"寺院建于乾隆年间，山门、天王殿、三圣殿、文殊亭和最上楼前后相承。部分殿宇经历后世复建，本稿按文献与研究底图恢复院落关系。山门原有四体合璧匾额，纸模只示意汉文，色彩和纹饰尚待校核。","links":[["海淀区 · 寺院布局","https://zyk.bjhd.gov.cn/kjhd/whhd/hdww/wwcl/202208/t20220802_4545999.shtml"],["北京市文物局 · 复建范围","https://wwj.beijing.gov.cn/bjww/362679/362680/482911/607095/index.html"],["三园研究底图 · 图版 188","https://doi.org/10.14279/depositonce-566"],["正觉寺建筑","https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html"]],"caption":"据研究底图转绘的平面示意"},"217":{"title":"谐奇趣","desc":"谐奇趣是西洋楼早期建成的建筑，三层主楼以弧廊连接两座八角亭。南有海棠式喷水池，北有菊花式小池。资料对喷水禽鸟有铜燕、铜鸭等不同称呼，模型依据图像示意轮廓，铜羊、翻尾石鱼与喷流按画面关系布置。","links":[["遗址公园 · 谐奇趣","https://www.yuanmingyuanpark.cn/cgll/zyjd/ccy/201101/t20110105_231511.html"],["香港历史博物馆 · 旧影说明","https://hk.history.museum/documents/Collections-and-Services/Museum-Collection/%E7%B6%93%E6%AD%B7%E7%9A%84%E9%A2%A8%E9%9B%A8.pdf#page=5"],["西洋楼园林研究","https://www.yuanmingyuanpark.cn/xs/ktsb/202505/t20250506_4768240.html"],["南面铜版画","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=12"]],"caption":"清代铜版画 · 谐奇趣南面"},"218":{"title":"黄花阵","desc":"这座西式迷宫位于谐奇趣北面，中心是一座圆基八方亭。模型按研究底图折起青砖花墙，墙高参考园方记载的约 1.2 米。阵门与中央亭参考铜版画，个别墙端和通行宽度做了简化。","links":[["遗址公园 · 黄花阵","https://www.yuanmingyuanpark.cn/cgll/zyjd/ccy/201101/t20110105_231510.html"],["迷宫铜版画","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=16"],["平面图","https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay.pdf#page=17"]],"caption":"清代铜版画 · 花园正面"},"141":{"title":"方壶胜境","desc":"方壶胜境临福海东北岸，三座重檐亭和白石台基伸入湖中，取海上仙山之意。后面的殿阁沿中轴对称排布。模型依据原画和研究平面组织亭、台、廊、殿，黄、绿、蓝三色瓦面的具体色调及栏杆细部为纸艺推演。","links":[["遗址公园 · 方壶胜境","https://www.yuanmingyuanpark.cn/cgll/zyjd/ymy/fhjq/201101/t20110105_231470.html"],["建筑色彩研究","https://www.yuanmingyuanpark.cn/xs/ktsb/202602/t20260203_4804592.html"],["原画图版","https://commons.wikimedia.org/wiki/File:Beautiful_Scene_of_the_Square_Pot.jpg"]],"caption":"乾隆九年（1744）宫廷原画"},"211":{"title":"海岳开襟","desc":"湖心岛的主楼立在圆台上，四面有抱厦和登岸牌楼。模型采用复原研究提出的上层圆台直径约 62.6 米方案，南北弧廊在东西两侧留出空隙。圆台尺寸有多种估计，东西配殿的重檐形式也属于研究推定。","links":[["海岳开襟复原初探","https://www.yuanmingyuanpark.cn/xs/ktsb/202406/t20240627_4658366.html"],["三园研究底图 · 图版 188","https://doi.org/10.14279/depositonce-566"]],"caption":"据研究底图转绘的平面示意"},"202":{"title":"如园延清堂","desc":"如园在嘉庆重修后以延清堂为正殿。堂面阔五间、进深三间，四周设廊，南面临池，北面通向登岸码头。柱网、南月台和无斗栱三卷屋面参考考古研究，北月台未完整发掘，采用图档推算方案。","links":[["周秋彤 · 如园延清堂建筑复原研究","https://www.yuanmingyuanpark.cn/xs/yjbg/202403/t20240328_4646527.html"],["三园研究底图 · 图版 188","https://doi.org/10.14279/depositonce-566"]],"caption":"据研究底图转绘的平面示意"},"132":{"title":"澹泊宁静","desc":"澹泊宁静的田字房和北侧稻田相邻。考古揭露三十三间房基，每间边长约 4.48 米，廊深约 1.28 米。模型依此排出四座天井和周廊。地面以上建筑已失，屋顶起伏和稻谷成熟时的色彩是展示设定。","links":[["北京市政府 · 考古成果","https://www.beijing.gov.cn/renwen/sy/whkb/202211/t20221104_2852150.html"],["原画图版","https://commons.wikimedia.org/wiki/File:Simple_Life_in_Quietude.jpg"]],"caption":"乾隆九年（1744）宫廷原画"},"306":{"title":"涵秋馆","desc":"涵秋馆前后各七间，以两道连廊围住叠石喷泉，西侧的五间桥廊横跨溪水。岛上以秋色为主，东侧有蓄水台和承露仙人。喷泉形态、铜像细节以及枫树的具体位置根据文字记载推演。","links":[["遗址公园 · 涵秋馆","https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231481.html"],["三园研究底图 · 图版 188","https://doi.org/10.14279/depositonce-566"]],"caption":"据研究底图转绘的平面示意"},"305":{"title":"凤麟洲","desc":"东湖中的大小两岛以曲桥相连。西岛布置七间两卷殿和五间前抱厦，南侧敞厅绣漪轩临近码头，东岛为值房院。模型沿用研究底图的桥线，并在院墙临桥处留出通行口。桥身及缺口宽度为游览推定。","links":[["中国人民大学清史研究所 · 凤麟洲","https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/fb6feabf3f58483d83d7ca68c0303b5b.htm"],["遗址公园 · 凤麟洲","https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231483.html"],["三园研究底图 · 图版 188","https://doi.org/10.14279/depositonce-566"]],"caption":"据研究底图转绘的平面示意"}}
+const archiveNotes={"147":{"title":"圆明园大宫门","desc":"大宫门是圆明园南侧的正门。门前东西各有五间朝房，外侧长房在南端转折，夹道通往两侧院落。穿门沿御路过桥，经出入贤良门可达正大光明殿。门址和踏步参照考古简报，门前纵深为总图展示压缩。树列和夹道院落参考研究图 2-28，房屋高度、色彩与铺装为推演。","caption":"乾隆九年（1744）宫廷原画","sources":["大宫门考古简报","出入贤良门复原研究","宫门区研究","原画图版","门前院落与树列叠合图"]},"101":{"title":"正大光明","desc":"正大光明殿位于宫门区中轴北端，是清帝在园内举行朝会和典礼的场所。七间殿面朝开阔的月台，院中以较窄的御路贯通宫门。模型依据基址和院落研究安排尺度，檐高、彩画与陈设按纸模展示推定。","caption":"乾隆九年（1744）宫廷原画","sources":["宫门区布局","院落铺装与建筑设色","原画图版"]},"220":{"title":"海晏堂","desc":"海晏堂西面两道弧形石梯从喷水池两侧升向楼前。十二尊铜首石身像依时辰喷水，纸模总览持续演示齐喷。建筑参考铜版画和奥尔末的残迹照片，尚无可靠原件图像的兽首、石身配色和喷流参数均属推演。","caption":"奥尔末摄 · 1873 年残迹","sources":["故宫博物院 · 水法","西面铜版画","奥尔末旧影"]},"221":{"title":"远瀛观","desc":"远瀛观建在大水法北侧的高台上。主殿中部升高，左右翼向前伸出，两端的小楼在铜版画中十分醒目。立面参考乾隆铜版画及毁后影像，钟面、雕花和屋面颜色以简化纸艺表现。","caption":"奥尔末摄 · 1873 年门廊残迹","sources":["远瀛观正面图","奥尔末旧影","西洋楼园林研究"]},"226":{"title":"大水法","desc":"大水法以高台下的石龛为背景，菊花式水池中有十犬逐鹿，鹿角分出八道水柱。东西两侧各立一座十三级喷水塔。动物姿态、管口位置、喷流高低和齐喷节奏按图像关系推演。","caption":"清代铜版画 · 大水法正面","sources":["水法石刻数字化记录","北京市园林绿化局 · 水法","大水法铜版画"]},"227":{"title":"观水法","desc":"观水法面北，隔池可同时看见喷泉、石龛与远瀛观。模型以弧列石屏、台座和两侧庭园装饰表现观赏位置。旧照可核对屏身和顶部外形，宝座与雕纹依据铜版画概括。","caption":"奥尔末摄 · 1873 年石屏","sources":["观水法铜版画","石屏旧影"]},"103":{"title":"九洲清晏与慎德堂","desc":"前湖与后湖之间的南岛是帝后起居区域。道光年间曾添建慎德堂，中路又在火后重建。模型采用晚期格局，区分七间奉三无私殿、带后抱厦的五间九洲清晏殿与西路三卷顶慎德堂。下方乾隆旧画早于这些改造，适合对照岛岸和总体格局。","caption":"乾隆九年（1744）宫廷原画","sources":["慎德堂营建研究","故宫博物院 · 样式雷图档","原画图版","奉三无私殿","九洲清晏殿后抱厦"]},"115":{"title":"万方安和","desc":"这座水殿从中央十字向四面折转，中央十三间与四翼各五间组成三十三间。模型保留东北板桥和南面码头，按图档表现卷棚顶与外周廊。各室题名及用途存在不同解释，这里只开放外廊。","caption":"乾隆九年（1744）宫廷原画","sources":["故宫博物院院刊 · 万方安和九咏空间再探","论文图版及尺寸","原画图版"]},"309":{"title":"正觉寺","desc":"寺院建于乾隆年间，山门、天王殿、三圣殿、文殊亭和最上楼前后相承。部分殿宇经历后世复建，本稿按文献与研究底图恢复院落关系。山门原有四体合璧匾额，纸模只示意汉文，色彩和纹饰尚待校核。","caption":"据研究底图转绘的平面示意","sources":["海淀区 · 寺院布局","北京市文物局 · 复建范围","三园研究底图 · 图版 188","正觉寺建筑"]},"217":{"title":"谐奇趣","desc":"谐奇趣是西洋楼早期建成的建筑，三层主楼以弧廊连接两座八角亭。南有海棠式喷水池，北有菊花式小池。资料对喷水禽鸟有铜燕、铜鸭等不同称呼，模型依据图像示意轮廓，铜羊、翻尾石鱼与喷流按画面关系布置。","caption":"清代铜版画 · 谐奇趣南面","sources":["遗址公园 · 谐奇趣","香港历史博物馆 · 旧影说明","西洋楼园林研究","南面铜版画"]},"218":{"title":"黄花阵","desc":"这座西式迷宫位于谐奇趣北面，中心是一座圆基八方亭。模型按研究底图折起青砖花墙，墙高参考园方记载的约 1.2 米。阵门与中央亭参考铜版画，个别墙端和通行宽度做了简化。","caption":"清代铜版画 · 花园正面","sources":["遗址公园 · 黄花阵","迷宫铜版画","平面图"]},"141":{"title":"方壶胜境","desc":"方壶胜境临福海东北岸，三座重檐亭和白石台基伸入湖中，取海上仙山之意。后面的殿阁沿中轴对称排布。模型依据原画和研究平面组织亭、台、廊、殿，黄、绿、蓝三色瓦面的具体色调及栏杆细部为纸艺推演。","caption":"乾隆九年（1744）宫廷原画","sources":["遗址公园 · 方壶胜境","建筑色彩研究","原画图版"]},"211":{"title":"海岳开襟","desc":"湖心岛的主楼立在圆台上，四面有抱厦和登岸牌楼。模型采用复原研究提出的上层圆台直径约 62.6 米方案，南北弧廊在东西两侧留出空隙。圆台尺寸有多种估计，东西配殿的重檐形式也属于研究推定。","caption":"据研究底图转绘的平面示意","sources":["海岳开襟复原初探","三园研究底图 · 图版 188"]},"202":{"title":"如园延清堂","desc":"如园在嘉庆重修后以延清堂为正殿。堂面阔五间、进深三间，四周设廊，南面临池，北面通向登岸码头。柱网、南月台和无斗栱三卷屋面参考考古研究，北月台未完整发掘，采用图档推算方案。","caption":"据研究底图转绘的平面示意","sources":["周秋彤 · 如园延清堂建筑复原研究","三园研究底图 · 图版 188"]},"132":{"title":"澹泊宁静","desc":"澹泊宁静的田字房和北侧稻田相邻。考古揭露三十三间房基，每间边长约 4.48 米，廊深约 1.28 米。模型依此排出四座天井和周廊。地面以上建筑已失，屋顶起伏和稻谷成熟时的色彩是展示设定。","caption":"乾隆九年（1744）宫廷原画","sources":["北京市政府 · 考古成果","原画图版"]},"306":{"title":"涵秋馆","desc":"涵秋馆前后各七间，以两道连廊围住叠石喷泉，西侧的五间桥廊横跨溪水。岛上以秋色为主，东侧有蓄水台和承露仙人。喷泉形态、铜像细节以及枫树的具体位置根据文字记载推演。","caption":"据研究底图转绘的平面示意","sources":["遗址公园 · 涵秋馆","三园研究底图 · 图版 188"]},"305":{"title":"凤麟洲","desc":"东湖中的大小两岛以曲桥相连。西岛布置七间两卷殿和五间前抱厦，南侧敞厅绣漪轩临近码头，东岛为值房院。模型沿用研究底图的桥线，并在院墙临桥处留出通行口。桥身及缺口宽度为游览推定。","caption":"据研究底图转绘的平面示意","sources":["中国人民大学清史研究所 · 凤麟洲","遗址公园 · 凤麟洲","三园研究底图 · 图版 188"]}}
 const studyBox=$('recordDetail')
 function showRecord(id){
  const note=archiveNotes[id]
@@ -7137,9 +7138,10 @@ function showRecord(id){
   fig.append(img,caption);pair.append(fig)
  }
  studyBox.replaceChildren(intro,pair)
- for(let [label,link] of note.links){
-  let a=document.createElement('a')
-  a.href=link;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener';studyBox.append(a)
+ if(note.sources.length){
+  const sources=document.createElement('p')
+  sources.textContent='参考资料　'+note.sources.join('、')
+  studyBox.append(sources)
  }
  let more=document.createElement('button')
  more.className='generalNote';more.textContent='三园总图考据'
@@ -7161,10 +7163,7 @@ function explainPlace(i){
  current.querySelector('small').textContent=scope+(open?'　可漫游':'')
  $('abstract').textContent=stories[i][0]
  walkLink.hidden=!open
- if(open){
-  if($('map'))updateEntry(i)
-  else{walkLink.href=i===220?'#walk-220':'#walk-'+i;walkLink.textContent='进入漫游'}
- }
+ if(open)updateEntry(i)
  introControl.setAttribute('aria-label',focusName(i)+'详细介绍')
 }
 function readStory(i){
@@ -7191,7 +7190,7 @@ function searchList(){
   if(!arr.length)continue
   let h3=document.createElement('h3');h3.textContent=gardenNames[n]+'　'+arr.length;res.append(h3)
   for(let [id,name] of arr){
-   const btn=document.createElement('button');btn.classList.toggle('visit',isVisit(id));btn.innerHTML='<span>'+name+'</span><small>'+(archiveNotes[id]?'可漫游':gardenNames[n])+'　↗</small>'
+   const btn=document.createElement('button');btn.classList.toggle('visit',isVisit(id));btn.innerHTML='<span>'+name+'</span><small>'+(archiveNotes[id]?'可漫游':gardenNames[n])+'</small>'
    btn.onclick=()=>{catalog.close();locate(id)}
    res.append(btn);count++
   }
@@ -7308,4 +7307,4 @@ if(!innerCourt)warmTimer=setTimeout(()=>{
  else warmHall()
 },1800)
 
-})().catch(e=>{console.error(e);document.getElementById("cover").hidden=false;document.getElementById("loading").textContent="纸模暂时无法显示，请检查浏览器是否支持 WebGL。";document.getElementById("fallback").href="plan.html";document.getElementById("fallback").hidden=false})</script></body></html>
+})().catch(e=>{console.error(e);document.getElementById("cover").hidden=false;document.getElementById("loading").textContent="纸模暂时无法显示，请检查浏览器是否支持 WebGL。";})</script></body></html>
