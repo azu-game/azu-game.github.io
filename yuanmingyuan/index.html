@@ -229,7 +229,7 @@ footer a{text-decoration:none;color:var(--ink);font-size:13px}footer a:hover{col
 <div id="cover"><div class="panorama"></div>
 <h2><img src="images/inscription.webp" alt="圆明园" width="633" style="height:auto"><span>三园</span></h2>
 <div class="opening"><div class="rail"><i id="loadBar"></i></div>
-<p id="loading" role="status">展开三园底图</p><small>阿祖玩AI原创</small>
+<p id="loading" role="status">纪念我们失去的圆明园</p><small>阿祖玩AI原创</small>
 </div></div>
 <div id="tip"><b>圆明三园 · 纸模总图</b><span>1860 年前夕 · 历史格局研究稿</span></div>
 <div id="current" hidden aria-live="polite"><button aria-label="取消选中">×</button><small></small><h2></h2><p id="abstract"></p><div class="reading"><button id="readPlace" aria-haspopup="dialog">详细介绍</button><a hidden>进入漫游</a></div></div>
@@ -294,7 +294,7 @@ SOFTWARE.
 const $=id=>document.getElementById(id),π=Math.PI, τ=π*2,{cos,sin,atan2,hypot,abs,max,min,sqrt,round,floor}=Math,clamp=(x,a,b)=>max(a,min(b,x)),mix=(a,b,k)=>a+(b-a)*k,lerpa=(a,b,k)=>a+atan2(sin(b-a),cos(b-a))*k;
 let seed=194405,rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),pick=a=>a[floor(rand()*a.length)];
 const next=()=>new Promise(r=>requestAnimationFrame(()=>r()));
-async function stage(txt,n){$('loadBar').style.width=n+'%';$('loading').textContent=txt;await next()}
+async function stage(n){$('loadBar').style.width=n+'%';await next()}
 if(!window.DecompressionStream)throw Error('请使用新版 Safari、Chrome 或 Edge 打开。')
 $('loadBar').style.width='12%'
 const [T,data]=await Promise.all([gardenEngine(),gardenAsset('model/garden.bin','json')])
@@ -6092,15 +6092,15 @@ function focusLayer(){
  }
 }
 
-await stage('叠起水岸与山形',28)
+await stage(28)
 
 let walkingMode=false
 forewater14();repairLanding();bank();makeWestPool();bake();await craftSights();printGround();atlasTexture()
-await stage('沿图折起院落与楼阁',53)
+await stage(53)
 let cut=0
 for(let b of data.build){if(!replacements.has(b[0])&&!redrawn10.has(b[0]))folded(b);if(++cut%440===0)bake()}
 bake()
-await stage('铺设园墙、桥道与林木',86)
+await stage(86)
 facades();forest();bake()
 let viewX=1426,viewZ=1004,angle=.40,pitch=.745,zoom=1, viewW,viewH,baseZoom,vertical=1, active=0,region=0,busy=false
 const board=$('map')
