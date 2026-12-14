@@ -1774,6 +1774,14 @@ function gateGarden10(o){
 function forewater14(){
  const o=axes(901.36,1465.97,-.10783),ring=data.land[0][0]
  const path=p=>p.flatMap(([x,z])=>groundPoint(o,x,z).map(n=>round(n*20)))
+ // Center the main crossing on the gate axis before building relief, shadows and walk grids.
+ // Keep the two side bridges on their surveyed axes.
+ const road=data.roads.find(r=>r[0]===1956)
+ const [cx,cz,len,width]=road[2]
+ const [ox,oz]=groundPoint(o,0,0),[ux,uz]=groundPoint(o,0,1)
+ const az=atan2(uz-oz,ux-ox),z=(cx-ox)*cos(az)+(cz-oz)*sin(az)
+ road[2]=[...groundPoint(o,0,z),len,width,az]
+ road[3]=[path([[width/2,z+len/2],[-width/2,z+len/2],[-width/2,z-len/2],[width/2,z-len/2]])]
  const bend=[[72,130],[72,99],[70,97],[39,97],[36,96],[34,94],[33,91],[33,49],[37,49],[37,90],[38,92],[40,93],[72,93],[75,94],[76,96],[76,131]]
  ring.splice(303*2,35*2,...path([...bend].reverse().map(([x,z])=>[-x,z])),...path(bend))
  for(let s of [-1,1])data.land[0][s>0?21:22]=path([[33*s,21],[37*s,21],[37*s,44],[33*s,44]])
@@ -1833,7 +1841,7 @@ function palaceApproach(){
  gatehouse(o,20.48,10.09,5,5.66,1.08,'圓明園',{wall:0xa7432f,run:3.15,backRun:2.65,stairW:12.67,rise:4.48})
  const inner=frame(o,0,-74.4)
  gatehouse(inner,17.64,7.14,5,4.12,.746,'出入賢良',{wall:0xbb5940,shutters:true,run:1.67,stairW:11.86,rise:3.26})
- let audience=frame(o,.09,-120.7)
+ let audience=frame(o,0,-120.7)
  plinth(audience,40.84,19.47,1.49,0xf1dbb4)
  plinth(frame(audience,0,17.52),40.38,15.42,1.47,0xecd5b0)
  pave(audience,0,17.52,40.3,15.45,1.489,0xe4cba6,1.72)
@@ -1864,14 +1872,14 @@ function palaceApproach(){
  }
  for(let [z1,z2] of [[-91.84,-80.38]]){
   let w=2.58,z=(z1+z2)*.5
-  pave(o,.26,z,w,z2-z1,.124,0xeecda0,1.06)
-  for(let s of [-1,1])surfaceSheet(o,.26+s*1.43,z,.24,z2-z1,.13,0xb6986a)
+  pave(o,0,z,w,z2-z1,.124,0xeecda0,1.06)
+  for(let s of [-1,1])surfaceSheet(o,s*1.43,z,.24,z2-z1,.13,0xb6986a)
  }
  // Between the official rooms the excavated road is narrower than the outlines of the base plan.
  forecourt14(o)
  approachGarden(o)
  a.arrivals={101:4}
- a.start=[['大宫门外',0,23.6,0],['内庭朝房',.2,-18,0],['御河石桥',.8,-45,0],['出入贤良门',0,-65,0],['正大光明殿',0,-96.65,0,-.055],['月台回望',0,-98,π]]
+ a.start=[['大宫门外',0,23.6,0],['内庭朝房',0,-18,0],['御河石桥',0,-45,0],['出入贤良门',0,-65,0],['正大光明殿',0,-96.65,0,-.055],['月台回望',0,-98,π]]
  a.markers=[[147,0,-4,4.8,98,.149,.43],[101,0,-113,5.88,90,.231,.513]]
 }
 // The curtain of trees and the vermilion banks follow the Qianlong painting.
@@ -1879,10 +1887,10 @@ function palaceApproach(){
 function gateRiver(o){
  const cuts=[
   [[-30,-66.1],[-22.4,-59.1],[-19.9,-58.2],[-12.52,-57.7]],
-  [[-10.48,-57.54],[-1.37,-57.04]],[[3.31,-56.53],[11.79,-56.46]],
+  [[-10.48,-57.54],[-2.34,-57.04]],[[2.34,-56.53],[11.79,-56.46]],
   [[13.84,-56.67],[17.5,-56.94],[22.42,-58.21],[27.26,-61.96],[31.5,-66.45]],
   [[-29.77,-70.1],[-22.51,-65.83],[-18.9,-63.52],[-12.48,-62.72]],
-  [[-10.54,-62.49],[-5.5,-61.89],[-1.46,-61.84]],[[3.24,-61.86],[7.39,-61.93],[11.75,-62.19]],
+  [[-10.54,-62.49],[-5.5,-61.89],[-2.34,-61.84]],[[2.34,-61.86],[7.39,-61.93],[11.75,-62.19]],
   [[13.86,-62.35],[19.99,-63.55],[23.6,-66.01],[31,-68.28]]
  ]
  for(let list of cuts)for(let k=1;k<list.length;k++){
@@ -1932,19 +1940,19 @@ function approachGarden(o){
    pave(o,.29+s*(end+3.15)*.5,z,end-3.15,1.65,.128,0xc4b192,.74)
   }
  }
- for(let [z1,z2,c] of [[-53.77,-9.13,.29],[-69.39,-63.37,.55]]){
+ for(let [z1,z2] of [[-53.77,-9.13],[-69.39,-63.37]]){
   let z=(z1+z2)*.5,len=z2-z1
-  pave(o,c,z,2.72,len,.153,0xeee1bf,1.42)
+  pave(o,0,z,2.72,len,.153,0xeee1bf,1.42)
   for(let s of [-1,1]){
-   pave(o,c+s*2.22,z,1.7,len,.136,0xb3a285,.74)
-   surfaceSheet(o,c+s*1.38,z,.082,len,.168,0xa68b66)
-   surfaceSheet(o,c+s*3.12,z,.11,len,.145,0xdcc9a7)
+   pave(o,s*2.22,z,1.7,len,.136,0xb3a285,.74)
+   surfaceSheet(o,s*1.38,z,.082,len,.168,0xa68b66)
+   surfaceSheet(o,s*3.12,z,.11,len,.145,0xdcc9a7)
   }
-  floorPatch(o,c,z,6.32,len,.15)
+  floorPatch(o,0,z,6.32,len,.15)
  }
- for(let [x,z] of [[.52,-52.5],[.55,-64.3]]){
-  pave(o,x,z,6.85,2.26,.176,0xd5c6ac,1.15)
-  floorPatch(o,x,z,6.85,2.26,.18)
+ for(let z of [-52.5,-64.3]){
+  pave(o,0,z,6.85,2.26,.176,0xd5c6ac,1.15)
+  floorPatch(o,0,z,6.85,2.26,.18)
  }
  gateRiver(o)
 }
